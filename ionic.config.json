@@ -1,0 +1,7 @@
+{
+  "name": "app-asset-guard-pro",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
