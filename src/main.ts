@@ -10,6 +10,10 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { inject, provideAppInitializer } from '@angular/core';
 import { LanguageService } from './app/shared/modules';
 
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getAuth, provideAuth } from '@angular/fire/auth';
+import { environment } from './environments/environment';
+
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
@@ -21,6 +25,8 @@ bootstrapApplication(AppComponent, {
     }),
     provideAppInitializer(() => {
       inject(LanguageService);
-    })
+    }),
+    provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
+    provideAuth(() => getAuth()),
   ],
 });
