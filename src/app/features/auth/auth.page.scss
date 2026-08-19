@@ -1,0 +1,102 @@
+
+.div-container {
+    position: absolute ;
+    width: 90%;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    border-radius: 15px;
+    padding: 25px 15px;
+}
+
+.title {
+    color: #FFFFFF;
+    font-size: 20pt;
+}
+
+.glass-input {
+    --background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    color: #FFFFFF;
+
+    ion-label {
+        color: #FFFFFF;
+        font-weight: bold;
+        padding-top: 6px;
+    }
+}
+
+.glass-input input {
+    color: #FFFFFF !important;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.text-forgot-password {
+    color: #FFFFFF;
+}
+
+
+.glass-button-guest {
+    --border-radius: 16px;
+    --background: rgba(255, 255, 255, 0.1);
+    --box-shadow: none;
+    height: auto;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    .button-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        color: #FFFFFF;
+        text-transform: none;
+        margin: 10px 0;
+    }
+
+    .title {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    
+    .subtitle {
+        margin-top: 6px;
+        font-size: 0.85rem;
+        font-weight: 400;
+        opacity: 0.8;
+    }
+}
+
+.glass-button-guest::part(native) {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 8px 16px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease-in-out;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-button-guest:active {
+    --background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.98);
+    transition: 0.1s ease-in-out;
+}
+
+.icon-qr-code {
+    font-size: 90px;
+}
+
+ion-input-password-toggle {
+    position: relative;
+    top: -14px;
+    right: 0px;
+}

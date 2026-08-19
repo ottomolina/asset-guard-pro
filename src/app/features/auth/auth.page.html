@@ -1,0 +1,56 @@
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="div-container">
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <ion-col class="ion-text-center">
+          <div class="ion-display-flex ion-flex-row ion-justify-content-center">
+            <ion-img style="width: 130px" [src]="'assets/icon/icon-ag.png'"></ion-img>
+          </div>
+          <h1 class="fw-bold title">{{'APP.NAME' | translate}}</h1>
+        </ion-col>
+      </ion-row>
+      
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="12" size-sm="10" size-md="6">
+          <ion-item lines="none" class="ion-margin-vertical glass-input">
+            <ion-label position="stacked">{{'LOGIN.INPUT_EMAIL' | translate}}</ion-label>
+            <ion-input type="email" placeholder="your.name@company.com" [(ngModel)]="model.email"></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="ion-margin-vertical glass-input">
+            <ion-label position="stacked">{{'LOGIN.INPUT_PASSWORD' | translate}}</ion-label>
+            <ion-input type="password" placeholder="**********" [(ngModel)]="model.password">
+              <ion-input-password-toggle color="light" slot="end"></ion-input-password-toggle>
+            </ion-input>
+          </ion-item>
+
+          <div class="ion-display-flex ion-flex-row-reverse ion-margin-vertical">
+            <span class="text-forgot-password">{{'LOGIN.LINK_FORGOT_PASS' | translate}}</span>
+          </div>
+
+          <br>
+          <ion-button mode="ios" expand="block" (click)="login()">
+            {{'LOGIN.BTN_SIGNIN' | translate}}
+          </ion-button>
+          
+          <br>
+          <div class="ion-display-flex ion-justify-content-center">
+            <ion-icon class="icon-qr-code" name="qr-code-scan" color="light"></ion-icon>
+          </div>
+          <br>
+          
+          <ion-button class="glass-button-guest" expand="block" (click)="loginAsGuest()">
+            <div class="button-content">
+              <span class="title">{{'LOGIN.LINK_LOGIN_AS_GUEST' | translate}}</span>
+              <span class="subtitle">{{email}} / {{password}}</span>
+            </div>
+          </ion-button>
+
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  
+</ion-content>
