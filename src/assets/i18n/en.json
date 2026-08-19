@@ -1,2 +1,6 @@
 {
+    "APP": {
+        "NAME": "AssetGuard Pro",
+        "MSG_LOADING": "Please, wait..."
+    }
 }
