@@ -2,5 +2,20 @@
     "APP": {
         "NAME": "AssetGuard Pro",
         "MSG_LOADING": "Por favor, espera..."
+    },
+    "LOGIN": {
+        "INPUT_EMAIL": "Correo electrónico",
+        "INPUT_PASSWORD": "Contraseña",
+        "LINK_FORGOT_PASS": "Olvidaste tu contraseña?",
+        "BTN_SIGNIN": "INICIAR SESIÓN",
+        "LINK_LOGIN_AS_GUEST": "Entrar como invitado",
+        "MESSAGES": {
+            "NO_CREDENTIALS": "Por favor, ingresa correo y contraseña.",
+            "LOADING": "Iniciando sesión...",
+            "LOADING_GUEST": "Entrando como invitado...",
+            "ERROR": "Ocurrió un error al iniciar sesión.",
+            "INVALID_CREDENTIAL": "Correo o contraseña incorrectos.",
+            "TOO_MANY_REQUESTS": "Demasiados intentos fallidos. Intenta más tarde."
+        }
     }
 }
