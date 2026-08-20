@@ -1,0 +1,17 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    
+    @if (canBack) {
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="goBack()">
+        <ion-icon slot="icon-only" [icon]="backIcon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    }
+
+    @if (showTitle) {
+      <ion-title class="ion-text-center">{{title | translate}}</ion-title>
+    }
+    
+  </ion-toolbar>
+</ion-header>
