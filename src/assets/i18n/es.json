@@ -17,5 +17,8 @@
             "INVALID_CREDENTIAL": "Correo o contraseña incorrectos.",
             "TOO_MANY_REQUESTS": "Demasiados intentos fallidos. Intenta más tarde."
         }
+    },
+    "HOME": {
+        "TITLE": "Inicio"
     }
 }
