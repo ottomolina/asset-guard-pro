@@ -42,16 +42,16 @@ export class AuthPage implements OnInit {
   }
   
   public async loginAsGuest() {
-    await this.loading.show(this.translate.translateInstant('LOGIN.MESSAGES.LOADING_GUEST'));
+    await this.loading.show(this.translate.instant('LOGIN.MESSAGES.LOADING_GUEST'));
     this.processLogin(this.email, this.password);
   }
   
   public async login() {
     if (!this.model.email || !this.model.password) {
-      this.alert.toast(this.translate.translateInstant('LOGIN.MESSAGES.NO_CREDENTIALS'), 'warning');
+      this.alert.toast(this.translate.instant('LOGIN.MESSAGES.NO_CREDENTIALS'), 'warning');
       return;
     }
-    await this.loading.show(this.translate.translateInstant('LOGIN.MESSAGES.LOADING'));
+    await this.loading.show(this.translate.instant('LOGIN.MESSAGES.LOADING'));
     await this.processLogin(this.model.email, this.model.password);
   }
   
@@ -77,7 +77,7 @@ export class AuthPage implements OnInit {
     } else if (code === 'auth/too-many-requests') {
       translateKey = 'LOGIN.MESSAGES.TOO_MANY_REQUESTS';
     }
-    const message = this.translate.translateInstant(translateKey);
+    const message = this.translate.instant(translateKey);
     this.alert.toast(message, 'danger');
   }
 
