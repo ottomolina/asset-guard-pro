@@ -54,9 +54,9 @@ export class LanguageService {
     }
 
     /**
-     * Obtiene la traducción síncrona en código TypeScript cuando no estás en un Template.
+     * Obtiene la traducción síncrona en código TypeScript.
      */
-    translateInstant(key: string, params?: object): string {
+    instant(key: string, params?: object): string {
         return this.translate.instant(key, params);
     }
 

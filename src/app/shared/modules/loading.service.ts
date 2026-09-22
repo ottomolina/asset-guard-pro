@@ -15,7 +15,7 @@ export class LoadingService {
     public async show(message?: string) {
         this.isLoading = true;
         return await this.loadingCtrl.create({
-            message: message || this.translate.translateInstant('APP.MSG_LOADING'),
+            message: message || this.translate.instant('APP.MSG_LOADING'),
             spinner: 'bubbles'
         }).then(a => {
             a.present().then(() => {
