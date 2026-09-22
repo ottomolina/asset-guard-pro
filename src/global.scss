@@ -79,3 +79,89 @@ ion-loading.glass-loading {
         height: 48px;
     }
 }
+
+.glass-alert {
+    --backdrop-opacity: 0.4;
+
+    .alert-wrapper {
+        background: rgba(255, 255, 255, 0.12) !important;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border-radius: 20px !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+    }
+    .alert-head {
+        .alert-title {
+            color: #ffffff !important;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+    .alert-message {
+        color: rgba(255, 255, 255, 0.85) !important;
+        text-align: center;
+    }
+    .alert-button-group {
+        padding: 8px;
+        button.alert-button {
+            color: var(--ion-color-light) !important;
+            font-weight: bold;
+            background: transparent !important;
+            border-radius: 10px;
+            &:active {
+                background: rgba(255, 255, 255, 0.1) !important;
+            }
+        }
+    }
+    .alert-head::before {
+        content: ''; 
+        display: block;
+        width: 60px;
+        height: 60px;
+        margin: 10px auto;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+}
+.glass-alert-success {
+    .alert-head::before {
+        background-color: var(--ion-color-success);
+        -webkit-mask-image: url('assets/icon/success-icon.svg');
+        mask-image: url('assets/icon/success-icon.svg');
+    }
+}
+.glass-alert-error {
+    .alert-head::before {
+        background-color: var(--ion-color-danger);
+        -webkit-mask-image: url('assets/icon/error-icon.svg');
+        mask-image: url('assets/icon/error-icon.svg');
+    }
+}
+.glass-alert-warning {
+    .alert-head::before {
+        background-color: var(--ion-color-warning);
+        -webkit-mask-image: url('assets/icon/alert-icon.svg');
+        mask-image: url('assets/icon/alert-icon.svg');
+    }
+}
+.glass-alert-info {
+    .alert-head::before {
+        background-color: var(--ion-color-light);
+        -webkit-mask-image: url('assets/icon/info-icon.svg');
+        mask-image: url('assets/icon/info-icon.svg');
+    }
+}
+.glass-alert-confirm {
+    .alert-button-group {
+        flex-direction: row !important;
+        justify-content: end !important;
+        row-gap: 10px;
+    }
+    .alert-head::before {
+        background-color: var(--ion-color-light);
+        -webkit-mask-image: url('assets/icon/question-mark-icon.svg');
+        mask-image: url('assets/icon/question-mark-icon.svg');
+    }
+}

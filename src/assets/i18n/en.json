@@ -1,7 +1,13 @@
 {
     "APP": {
         "NAME": "AssetGuard Pro",
-        "MSG_LOADING": "Please, wait..."
+        "MSG_LOADING": "Please, wait...",
+        "BUTTONS": {
+            "OK": "Ok",
+            "CANCEL": "Cancel",
+            "YES": "Yes",
+            "NO": "No"
+        }
     },
     "LOGIN": {
         "INPUT_EMAIL": "Email",
