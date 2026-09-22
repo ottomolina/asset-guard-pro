@@ -7,6 +7,14 @@
             "CANCEL": "Cancelar",
             "YES": "Si",
             "NO": "No"
+        },
+        "ERRORS-FORM": {
+            "REQUIRED": "Este campo es obligatorio.",
+            "MINLENGTH": "Debe tener al menos {{requiredLength}} caracteres.",
+            "MAXLENGTH": "No debe tener más de {{requiredLength}} caracteres.",
+            "MIN": "El valor mínimo es {{min}}.",
+            "MAX": "El valor máximo es {{max}}.",
+            "PATTERN": "El valor ingresado no cumple con el formato requerido."
         }
     },
     "LOGIN": {
