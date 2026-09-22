@@ -7,6 +7,14 @@
             "CANCEL": "Cancel",
             "YES": "Yes",
             "NO": "No"
+        },
+        "ERRORS-FORM": {
+            "REQUIRED": "This field is required.",
+            "MINLENGTH": "It must be at least {{requiredLength}} characters long.",
+            "MAXLENGTH": "It must not have more than {{requiredLength}} characters long.",
+            "MIN": "The minimun value is {{min}}.",
+            "MAX": "The maximun value is {{max}}.",
+            "PATTERN": "The entered value does not meet the required format."
         }
     },
     "LOGIN": {

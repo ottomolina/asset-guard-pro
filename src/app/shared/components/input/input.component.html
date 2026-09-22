@@ -1,0 +1,28 @@
+<div class="custom-input-wrapper" [class.has-error]="isInvalid">
+    <ion-item lines="none" class="ion-margin-vertical glass-input">
+        <ion-label position="stacked">{{label}}</ion-label>
+        <ion-input [type]="type"
+                [readonly]="readonly"
+                [inputmode]="inputMode"
+                [(ngModel)]="value"
+                (ionInput)="onInput($event)"
+                (ionBlur)="eventBlur()"
+                [disabled]="disabled"
+                [placeholder]="placeholder"
+                [maxlength]="maxLength"
+                (click)="onPress.emit()"
+                #input
+                [id]="id">
+        </ion-input>
+    </ion-item>
+
+    @if (isInvalid) {
+        <ng-container>
+            @if (ngControl.errors) {
+            <span class="error-message">
+                {{getError}}
+            </span>
+            }
+        </ng-container>
+    }
+</div>
