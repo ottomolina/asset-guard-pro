@@ -35,6 +35,9 @@ export class HeaderComponent  implements OnInit {
   }
 
   public eventAdd() {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     this.onAdd.emit();
   }
 
