@@ -9,27 +9,28 @@ export class LoadingService {
 
     private translate = inject(LanguageService)
     private loadingCtrl = inject(LoadingController);
-    private isLoading = false;
-    
+    private instanceLoader: HTMLIonLoadingElement | undefined;
 
     public async show(message?: string) {
-        this.isLoading = true;
-        return await this.loadingCtrl.create({
+        this.instanceLoader = await this.loadingCtrl.create({
             message: message || this.translate.instant('APP.MSG_LOADING'),
             spinner: 'lines',
             cssClass: 'glass-loading',
             translucent: true
-        }).then(a => {
-            a.present().then(() => {
-                if(!this.isLoading) {
-                    a.dismiss().then(() => { });
-                }
-            });
         });
+        await this.instanceLoader.present();
+        return this.instanceLoader;
     }
+
+    public changeMessage(message: string) {
+        if(!this.instanceLoader) {
+            return;
+        }
+        this.instanceLoader.message = message;
+    } 
   
     public async dismiss() {
-        this.isLoading = false;
-        return await this.loadingCtrl.dismiss().then(() => { }).catch(() => {} );
+        this.instanceLoader = undefined;
+        return await this.loadingCtrl.dismiss();
     }
 }
