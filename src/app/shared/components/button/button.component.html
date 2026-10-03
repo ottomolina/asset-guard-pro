@@ -1,0 +1,15 @@
+
+<ion-button [mode]="mode"
+            [expand]="expand"
+            [type]="type"
+            [color]="color"
+            [shape]="shape"
+            [size]="size"
+            [fill]="fill"
+            [disabled]="disabled"
+            (click)="btn_click()">
+  @if (icon) {
+    <ion-icon slot="start" [name]="icon"></ion-icon>
+  }
+  {{label | translate}}
+</ion-button>
