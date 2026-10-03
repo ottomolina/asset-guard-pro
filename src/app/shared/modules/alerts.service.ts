@@ -14,6 +14,7 @@ export class AlertService {
     public async toast(message: string, color?: Color, duration=3000) {
         const toast = await this.toastCtrl.create({
             message,
+            swipeGesture: 'vertical',
             duration: duration,
             position: 'bottom',
             color
@@ -41,7 +42,7 @@ export class AlertService {
         return alert;
     }
 
-    public alertSuccess(message: string, callback?: () => void) {
+    public success(message: string, callback?: () => void) {
         return this.alert(
             message,
             callback,
@@ -49,7 +50,7 @@ export class AlertService {
             false,
         );
     }
-    public alertError(message: string, callback?: () => void) {
+    public error(message: string, callback?: () => void) {
         return this.alert(
             message,
             callback,
@@ -57,7 +58,7 @@ export class AlertService {
             false,
         );
     }
-    public alertWarning(message: string, callback?: () => void) {
+    public warning(message: string, callback?: () => void) {
         return this.alert(
             message,
             callback,
@@ -65,7 +66,7 @@ export class AlertService {
             false,
         );
     }
-    public alertInfo(message: string, callback?: () => void) {
+    public info(message: string, callback?: () => void) {
         return this.alert(
             message,
             callback,
@@ -74,7 +75,7 @@ export class AlertService {
         );
     }
 
-    public async alertConfirm(message: string, header?: string, callbackYes?: () => void, callbackNo?: () => void, showCancel: boolean = false) {
+    public async confirm(message: string, header?: string, callbackYes?: () => void, callbackNo?: () => void, showCancel: boolean = false) {
         let alert: HTMLIonAlertElement = await this.alertController.create({
             backdropDismiss: false,
             mode: 'ios',
