@@ -1,0 +1,46 @@
+<app-header [showTitle]="false"
+            [back]="true"
+            (onBack)="backToHome()">
+</app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <app-container>
+    <h2>{{'FORM_ASSET.TITLE' | translate}}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="saveAsset()">
+      <app-input [label]="'FORM_ASSET.NAME.LABEL' | translate"
+                [placeholder]="'FORM_ASSET.NAME.PLACEHOLDER' | translate"
+                formControlName="name">
+      </app-input>
+
+      <app-input [label]="'FORM_ASSET.SERIAL.LABEL' | translate"
+                [placeholder]="'FORM_ASSET.SERIAL.PLACEHOLDER' | translate"
+                formControlName="serial">
+      </app-input>
+      
+      <app-input [label]="'FORM_ASSET.LOCATION.LABEL' | translate"
+                [placeholder]="'FORM_ASSET.LOCATION.PLACEHOLDER' | translate"
+                formControlName="location">
+      </app-input>
+      
+      <app-input [label]="'FORM_ASSET.DEPARTMENT.LABEL' | translate"
+                [placeholder]="'FORM_ASSET.DEPARTMENT.PLACEHOLDER' | translate"
+                formControlName="department">
+      </app-input>
+
+      <app-button-upload (onLoadImage)="loadImage($event)"
+                [required]="true"
+                [errorMessage]="'FORM_ASSET.MESSAGES.IMAGE_REQUIRED' | translate">
+      </app-button-upload>
+      
+      <app-button expand="block"
+                  mode="ios"
+                  [disabled]="form.invalid"
+                  [type]="'submit'"
+                  [label]="'FORM_ASSET.BUTTON_SAVE'">
+      </app-button>
+
+    </form>
+
+  </app-container>
+</ion-content>
