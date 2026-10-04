@@ -1,5 +1,5 @@
 import { EnvironmentInjector, inject, Injectable, runInInjectionContext } from '@angular/core';
-import { Firestore, collectionData, docData } from '@angular/fire/firestore';
+import { Firestore, collectionData, docData, serverTimestamp, Timestamp, FieldValue } from '@angular/fire/firestore';
 import { collection, 
   doc, 
   query, 
@@ -11,6 +11,8 @@ import { collection,
   FieldPath, 
   WhereFilterOp 
 } from 'firebase/firestore';
+
+export { serverTimestamp, Timestamp, FieldValue };
 
 @Injectable({
     providedIn: 'root'
@@ -39,9 +41,14 @@ export class FirebaseDbService {
     public createDoc(nameCollection: string, document: any) {
         const collectionRef = collection(this.db, nameCollection);
         const plainDoc = this.toPlainObject(document);
+        const dataToSave = {
+            ...plainDoc,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+        }
 
         return runInInjectionContext(this.injector, () => {
-            return firestoreAdd(collectionRef, plainDoc);
+            return firestoreAdd(collectionRef, dataToSave);
         });
 
     }
@@ -49,9 +56,13 @@ export class FirebaseDbService {
     public updateDoc(nameCollection: string, id: string, document: any) {
         const documentRef = doc(this.db, `${nameCollection}/${id}`);
         const plainDoc = this.toPlainObject(document);
+        const dataToUpdate = {
+            ...plainDoc,
+            updatedAt: serverTimestamp()
+        }
         
         return runInInjectionContext(this.injector, () => {
-            return firestoreUpdate(documentRef, plainDoc);
+            return firestoreUpdate(documentRef, dataToUpdate);
         });
     }
     

@@ -30,5 +30,43 @@ export class AssetsService {
     const data = this.firebase.getDocs(ASSETS.COLLECTION, queryConstraint) as Observable<Array<AssetDetail>>;
     return data;
   }
+
+  public add(asset: AssetDetail) {
+    return this.firebase.createDoc(ASSETS.COLLECTION, { ...asset });
+  }
+
+  public update(id: string, asset: AssetDetail) {
+    const { name, image, serialNumber, status, location, department, state, loadStatus } = asset;
+    let dataToUpdate = new AssetDetail();
+    if(name) {
+      dataToUpdate.name = name;
+    }
+    if(image) {
+      dataToUpdate.image = image;
+    }
+    if(serialNumber) {
+      dataToUpdate.serialNumber = serialNumber;
+    }
+    if(status) {
+      dataToUpdate.status = status;
+    }
+    if(location) {
+      dataToUpdate.location = location;
+    }
+    if(department) {
+      dataToUpdate.department = department;
+    }
+    if(state) {
+      dataToUpdate.state = state;
+    }
+    if(loadStatus) {
+      dataToUpdate.loadStatus = loadStatus;
+    }
+    return this.firebase.updateDoc(ASSETS.COLLECTION, id, {...dataToUpdate});
+  }
+
+  public delete(id: string) {
+    return this.firebase.deleteDoc(ASSETS.COLLECTION, id);
+  }
   
 }
