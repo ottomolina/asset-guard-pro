@@ -1,0 +1,15 @@
+
+.status-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+.active {
+    background-color: var(--ion-color-success);
+}
+.repair {
+    background-color: var(--ion-color-warning);
+}
+.unfunctional {
+    background-color: var(--ion-color-danger);
+}
