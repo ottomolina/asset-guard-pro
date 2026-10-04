@@ -15,6 +15,26 @@
             "MIN": "El valor mínimo es {{min}}.",
             "MAX": "El valor máximo es {{max}}.",
             "PATTERN": "El valor ingresado no cumple con el formato requerido."
+        },
+        "BUTTON_UPLOAD": {
+            "LABEL": "Subir imagen",
+            "TOGGLE": {
+                "LABEL": "Remover fondo",
+                "DESCRIPTION": "Utiliza @imgly/background-removal"
+            },
+            "OPTS": {
+                "CAMERA": "Cámara",
+                "GALLERY": "Galería"
+            },
+            "PREVIEW": {
+                "TITLE": "Vista previa de la imagen",
+                "TEXT_WARNING": "Se utilizará la imagen sin fondo."
+            },
+            "OPTS_SEGMENT": {
+                "ORIGINAL": "Original",
+                "TRANSPARENT": "Transparente"
+            },
+            "LOADING_ERASE_BACKGROUND": "Borrando fondo...<br><small>Generando vista previa (sin fondo)</small>"
         }
     },
     "LOGIN": {

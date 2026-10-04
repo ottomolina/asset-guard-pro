@@ -15,6 +15,26 @@
             "MIN": "The minimun value is {{min}}.",
             "MAX": "The maximun value is {{max}}.",
             "PATTERN": "The entered value does not meet the required format."
+        },
+        "BUTTON_UPLOAD": {
+            "LABEL": "Upload image",
+            "TOGGLE": {
+                "LABEL": "Remove background",
+                "DESCRIPTION": "Uses @imgly/background-removal"
+            },
+            "OPTS": {
+                "CAMERA": "Camera",
+                "GALLERY": "Gallery"
+            },
+            "PREVIEW": {
+                "TITLE": "Image preview",
+                "TEXT_WARNING": "The background-remove image will be used."
+            },
+            "OPTS_SEGMENT": {
+                "ORIGINAL": "Original",
+                "TRANSPARENT": "Transparent"
+            },
+            "LOADING_ERASE_BACKGROUND": "Removing background...<br><small>Generating preview (no background)</small>"
         }
     },
     "LOGIN": {

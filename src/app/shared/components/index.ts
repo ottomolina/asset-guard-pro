@@ -3,3 +3,4 @@ export * from './card';
 export * from './container/container.component';
 export * from './input/input.component'
 export * from './button/button.component';
+export * from './button-upload/button-upload.component';
