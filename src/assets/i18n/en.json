@@ -54,5 +54,32 @@
     },
     "HOME": {
         "TITLE": "Dashboard"
+    },
+    "FORM_ASSET": {
+        "TITLE": "Create asset",
+        "NAME": {
+            "LABEL": "Asset name",
+            "PLACEHOLDER": "Enter the asset name"
+        },
+        "SERIAL": {
+            "LABEL": "Serial Number",
+            "PLACEHOLDER": "Enter the asset serial number"
+        },
+        "LOCATION": {
+            "LABEL": "Location",
+            "PLACEHOLDER": "Enter the asset location"
+        },
+        "DEPARTMENT": {
+            "LABEL": "Department",
+            "PLACEHOLDER": "Enter the department"
+        },
+        "MESSAGES": {
+            "IMAGE_REQUIRED": "An image is required.",
+            "UPLOAD_IMAGE": "Uploading image...",
+            "FINISH": "Finishing...",
+            "SUCCESS": "Asset saved successfully!",
+            "ERROR": "An error occurred while saving the record. Please try again later."
+        },
+        "BUTTON_SAVE": "Save Asset"
     }
 }

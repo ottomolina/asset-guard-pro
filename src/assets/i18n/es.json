@@ -54,5 +54,32 @@
     },
     "HOME": {
         "TITLE": "Inicio"
+    },
+    "FORM_ASSET": {
+        "TITLE": "Crear activo",
+        "NAME": {
+            "LABEL": "Nombre del activo",
+            "PLACEHOLDER": "Ingresa el nombre del activo"
+        },
+        "SERIAL": {
+            "LABEL": "Número de serie",
+            "PLACEHOLDER": "Ingresa el número de serie del activo"
+        },
+        "LOCATION": {
+            "LABEL": "Ubicación",
+            "PLACEHOLDER": "Ingresa la ubicación del activo"
+        },
+        "DEPARTMENT": {
+            "LABEL": "Departamento",
+            "PLACEHOLDER": "Ingresa el departamento"
+        },
+        "MESSAGES": {
+            "IMAGE_REQUIRED": "Es obligatorio cargar una imagen.",
+            "UPLOAD_IMAGE": "Subiendo imagen...",
+            "FINISH": "Finalizando...",
+            "SUCCESS": "Activo guardado exitosamente!",
+            "ERROR": "Ha ocurrido un error mientras el registro se guardaba, reintenta más tarde."
+        },
+        "BUTTON_SAVE": "Guardar activo"
     }
 }

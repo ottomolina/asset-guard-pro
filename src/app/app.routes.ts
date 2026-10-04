@@ -19,6 +19,10 @@ export const routes: Routes = [
         redirectTo: 'home',
         pathMatch: 'full'
       },
+      {
+        path: 'form-asset',
+        loadComponent: () => import('./features/form-asset/form-asset.page').then( m => m.FormAssetPage)
+      },
     ]
   },
 ];
