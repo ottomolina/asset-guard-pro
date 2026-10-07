@@ -1,6 +1,32 @@
-<app-header></app-header>
-<ion-content [fullscreen]="true" class="ion-padding">
-  
-  <h1>{{'HOME.TITLE' | translate}}</h1>
+<app-header [add]="true"
+            (onAdd)="goToFormAsset()">
+</app-header>
 
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <app-container>
+    @if(listAssets$ | async; as assets) {
+      <div class="ion-display-flex ion-flex-column" style="row-gap: 8px;">
+        @for (asset of assets; track $index) {
+        <card-no-flash>
+          <app-asset-item-content [item]="asset">
+          </app-asset-item-content>
+        </card-no-flash>  
+        }
+        @if (assets.length === 0) {
+          <app-no-data [icon]="'folder-open-outline'"
+                       [iconSize]="'large'"
+                       [title]="'LIST_ASSETS.NO_DATA.TITLE' | translate"
+                       [message]="'LIST_ASSETS.NO_DATA.MESSAGE' | translate">
+            <app-button [label]="'LIST_ASSETS.BUTTON_CREATE_ASSET' | translate"
+                        [customClass]="'btn-create-asset'"
+                        (onPress)="goToFormAsset()">
+            </app-button>
+          </app-no-data>
+        }
+      </div>
+    } @else {
+      <skeleton-list></skeleton-list>
+    }
+  </app-container>
 </ion-content>
