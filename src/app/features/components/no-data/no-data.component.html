@@ -1,0 +1,14 @@
+<ion-card class="ion-text-center ion-margin-horizontal glass-card">
+  <ion-card-title>
+    <ion-icon [name]="icon" class="icon" [ngClass]="iconSize" color="light"></ion-icon>
+  </ion-card-title>
+  <ion-card-content class="ion-display-flex ion-flex-column ion-align-items-center">
+    @if (title) {
+    <h2 class="title">{{title}}</h2>
+    }
+    @if (message) {
+    <p class="message">{{message}}</p>
+    }
+    <ng-content></ng-content>
+  </ion-card-content>
+</ion-card>
