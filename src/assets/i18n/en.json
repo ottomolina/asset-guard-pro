@@ -81,5 +81,12 @@
             "ERROR": "An error occurred while saving the record. Please try again later."
         },
         "BUTTON_SAVE": "Save Asset"
+    },
+    "LIST_ASSETS": {
+        "NO_DATA": {
+            "TITLE": "¡No records found!",
+            "MESSAGE": "No records have been added yet."
+        },
+        "BUTTON_CREATE_ASSET": "Create asset"
     }
 }

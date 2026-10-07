@@ -81,5 +81,12 @@
             "ERROR": "Ha ocurrido un error mientras el registro se guardaba, reintenta más tarde."
         },
         "BUTTON_SAVE": "Guardar activo"
+    },
+    "LIST_ASSETS": {
+        "NO_DATA": {
+            "TITLE": "¡No hay registros!",
+            "MESSAGE": "Aún no se ha agregado ningún registro."
+        },
+        "BUTTON_CREATE_ASSET": "Crear activo"
     }
 }
