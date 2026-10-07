@@ -2,12 +2,13 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { IonButton, IonIcon } from '@ionic/angular/standalone';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Color } from '../../interfaces';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-button',
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss'],
-  imports: [IonButton, IonIcon, TranslatePipe],
+  imports: [CommonModule, IonButton, IonIcon, TranslatePipe],
 })
 export class ButtonComponent  implements OnInit {
   @Input() public icon: string;
@@ -22,6 +23,7 @@ export class ButtonComponent  implements OnInit {
   @Input() public disabled: boolean = false;
   @Input() public mode: 'md' | 'ios' | undefined = undefined;
   @Input() public type: 'button' | 'reset' | 'submit' = 'button';
+  @Input() public customClass: string = '';
 
   @Output() public onPress = new EventEmitter<void>();
 

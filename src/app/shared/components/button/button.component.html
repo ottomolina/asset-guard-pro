@@ -7,7 +7,8 @@
             [size]="size"
             [fill]="fill"
             [disabled]="disabled"
-            (click)="btn_click()">
+            (click)="btn_click()"
+            [ngClass]="customClass">
   @if (icon) {
     <ion-icon slot="start" [name]="icon"></ion-icon>
   }
