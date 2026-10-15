@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 
 export enum TYPE_SKELETON {
   LIST = 'list',
+  DETAIL_ASSET = 'detail_asset'
 }
 
 @Component({
