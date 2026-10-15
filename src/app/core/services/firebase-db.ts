@@ -34,7 +34,7 @@ export class FirebaseDbService {
     public getDocById(nameCollection: string, id: string) {
         const document = doc(this.db, `${nameCollection}/${id}`);
         return runInInjectionContext(this.injector, () => {
-            return docData(document);
+            return docData(document, { idField: 'id'});
         });
     }
 

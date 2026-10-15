@@ -31,6 +31,10 @@ export class AssetsService {
     return data;
   }
 
+  public getAssetById(id: string): Observable<AssetDetail> {
+    return this.firebase.getDocById(ASSETS.COLLECTION, id) as Observable<AssetDetail>;
+  }
+
   public add(asset: AssetDetail) {
     return this.firebase.createDoc(ASSETS.COLLECTION, { ...asset });
   }
