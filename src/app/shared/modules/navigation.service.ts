@@ -48,4 +48,17 @@ export class NavigationService {
         return (history.state?.['data'] as T) || null;
     }
 
+    /**
+     * Recupera el valor de un parámetro enviado mediante la url
+     * @param name 
+     * @returns string | null
+     */
+    public getParamByName(paramName: string): string | null {
+        let route = this.router.routerState.snapshot.root;
+        while (route.firstChild) {
+            route = route.firstChild;
+        }
+        return route.paramMap.get(paramName);
+    }
+
 }
