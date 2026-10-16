@@ -92,5 +92,26 @@
             "MESSAGE": "Aún no se ha agregado ningún registro."
         },
         "BUTTON_CREATE_ASSET": "Crear activo"
+    },
+    "DETAIL_ASSET": {
+        "TITLE": "Detalle del activo",
+        "ID": "ID",
+        "STATUS": "Estado",
+        "LOCATION": "Ubicación",
+        "DEPARTMENT": "Departamento",
+        "BUTTONS": {
+            "UPDATE": "Editar activo"
+        },
+        "STATUS_TEXT": {
+            "ACTIVE": "Activo",
+            "REPAIR": "En reparación",
+            "UNFUNCTIONAL": "No funcional"
+        },
+        "NO_DATA": {
+            "TITLE": "No se encontró lo que buscabas.",
+            "DESCRIPTION": "El ID del activo proporcionado no existe o fue eliminado. Por favor verifica el ID e inténtalo de nuevo.",
+            "SHOW_ID": "ID buscado: {{id}}",
+            "BUTTON_BACK": "Regresar al listado"
+        }
     }
 }

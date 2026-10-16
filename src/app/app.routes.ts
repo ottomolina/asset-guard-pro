@@ -23,6 +23,10 @@ export const routes: Routes = [
         path: 'form-asset',
         loadComponent: () => import('./features/form-asset/form-asset.page').then( m => m.FormAssetPage)
       },
+      {
+        path: 'detail-asset/:id',
+        loadComponent: () => import('./features/detail-asset/detail-asset.page').then( m => m.DetailAssetPage)
+      },
     ]
   },
 ];

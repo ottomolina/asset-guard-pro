@@ -92,5 +92,26 @@
             "MESSAGE": "No records have been added yet."
         },
         "BUTTON_CREATE_ASSET": "Create asset"
+    },
+    "DETAIL_ASSET": {
+        "TITLE": "Asset Detail",
+        "ID": "ID",
+        "STATUS": "Status",
+        "LOCATION": "Location",
+        "DEPARTMENT": "Department",
+        "BUTTONS": {
+            "UPDATE": "Edit asset"
+        },
+        "STATUS_TEXT": {
+            "ACTIVE": "Active",
+            "REPAIR": "In repair",
+            "UNFUNCTIONAL": "Non-functional"
+        },
+        "NO_DATA": {
+            "TITLE": "What you were looking for was not found.",
+            "DESCRIPTION": "The provided asset ID does not exist or was deleted. Please verify the ID and try again.",
+            "SHOW_ID": "Searched ID: {{id}}",
+            "BUTTON_BACK": "Back to list"
+        }
     }
 }
