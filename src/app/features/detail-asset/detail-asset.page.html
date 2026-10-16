@@ -1,0 +1,61 @@
+<app-header [showTitle]="false"
+            [back]="true"
+            (onBack)="eventBack()"
+            >
+</app-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+    <app-container>
+        @if(data$ | async; as data) {
+            @if (data.loading) {
+                <skeleton-detail></skeleton-detail>
+            }@else if (data.data; as item) {
+                <h2 class="title-page">{{'DETAIL_ASSET.TITLE' | translate}}</h2>
+                <div class="glass-card ion-display-flex ion-flex-column">
+                    <ion-img [src]="item.image" class="img-asset ion-align-self-center"></ion-img>
+                    
+                    <h2 class="ion-text-center ion-padding-bottom">{{item.name}}</h2>
+
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.ID' | translate}}</ion-label>
+                        <ion-label>{{item.serialNumber}}</ion-label>
+                    </div>
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.STATUS' | translate}}</ion-label>
+                        <ion-label class="status-badge" [ngClass]="item.status | assetStatusLabel">
+                            {{('DETAIL_ASSET.STATUS_TEXT.'+(item.status|assetStatusLabel).toUpperCase()) | translate}}
+                        </ion-label>
+                    </div>
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.LOCATION' | translate}}</ion-label>
+                        <ion-label>{{item.location}}</ion-label>
+                    </div>
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.DEPARTMENT' | translate}}</ion-label>
+                        <ion-label>{{item.department}}</ion-label>
+                    </div>
+                    <section class="ion-display-flex ion-flex-row ion-justify-content-center ion-padding-top">
+                        <app-button [label]="'DETAIL_ASSET.BUTTONS.UPDATE' | translate"
+                                    [customClass]="'button-glass'"
+                                    (onPress)="goToFormAsset()">
+                        </app-button>
+                    </section>
+                </div>
+            }
+            @else {
+                <div class="glass-card ion-display-flex ion-flex-column ion-align-items-center ion-padding" style="row-gap: 20px;">
+                    <ion-img src="assets/icon/box-question-mark.svg" class="ion-align-self-center"></ion-img>
+                    <h1 class="title-no-data ion-text-center">{{'DETAIL_ASSET.NO_DATA.TITLE' | translate}}</h1>
+                    <div class="description ion-text-center">{{'DETAIL_ASSET.NO_DATA.DESCRIPTION' | translate}}</div>
+                    @if (id) {
+                        <div class="show-id ion-text-center">{{'DETAIL_ASSET.NO_DATA.SHOW_ID' | translate:{ id } }}</div>
+                    }
+                    <app-button [label]="'DETAIL_ASSET.NO_DATA.BUTTON_BACK' | translate"
+                                [customClass]="'button-glass'"
+                                (onPress)="eventBack()">
+                    </app-button>
+                </div>
+            }
+        }
+    </app-container>
+</ion-content>
