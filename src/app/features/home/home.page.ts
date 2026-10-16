@@ -45,4 +45,8 @@ export class HomePage implements OnInit {
     this.nav.navigateForward('form-asset');
   }
 
+  public editAsset(item: AssetDetail) {
+    this.nav.navigateForward(`detail-asset/${item.id}`);
+  }
+
 }

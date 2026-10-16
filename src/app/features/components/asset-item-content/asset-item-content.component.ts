@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 import { AssetDetail } from 'src/app/core/models';
 import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
@@ -13,8 +13,14 @@ import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
 export class AssetItemContentComponent  implements OnInit {
   @Input({ required: true }) public item: AssetDetail;
 
+  @Output() public onPress = new EventEmitter<AssetDetail>();
+
   constructor() { }
 
   ngOnInit() { }
+
+  public pressCard() {
+    this.onPress.emit(this.item);
+  }
 
 }
