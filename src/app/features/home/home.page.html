@@ -9,7 +9,8 @@
       <div class="ion-display-flex ion-flex-column" style="row-gap: 8px;">
         @for (asset of assets; track $index) {
         <card-no-flash>
-          <app-asset-item-content [item]="asset">
+          <app-asset-item-content [item]="asset"
+                                  (onPress)="editAsset($event)">
           </app-asset-item-content>
         </card-no-flash>  
         }
