@@ -23,6 +23,7 @@ export class ButtonUploadComponent  implements OnInit {
   @Input() public label: string = 'APP.BUTTON_UPLOAD.LABEL';
   @Input() public required: boolean = false;
   @Input() errorMessage = '';
+  @Input() public value = '';
 
   @Output() public onLoadImage = new EventEmitter();
 
@@ -37,7 +38,7 @@ export class ButtonUploadComponent  implements OnInit {
 
   public optionSegment: 'original'|'no-background' = 'original';
   public valueToggle: boolean = false;
-  public value = '';
+  
   public touched: boolean = false;
   private cleanBackground: boolean = false;
 
@@ -47,7 +48,11 @@ export class ButtonUploadComponent  implements OnInit {
     addIcons({ cameraOutline, imagesOutline, trash });
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    if(this.value !== '') {
+      this.originalImage = this.value;
+    }
+  }
 
   public async openCamera() {
     try {
@@ -87,6 +92,7 @@ export class ButtonUploadComponent  implements OnInit {
     this.optionSegment = 'original';
     this.originalImage = webPath;
     this.processedImage = undefined;
+    this.value = '';
 
     if(!this.valueToggle) {
       this.onLoadImage.emit(webPath);
