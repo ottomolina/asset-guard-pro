@@ -56,7 +56,10 @@
         "TITLE": "Dashboard"
     },
     "FORM_ASSET": {
-        "TITLE": "Create asset",
+        "TITLE": {
+            "NEW": "Create asset",
+            "EDIT": "Modify asset"
+        },
         "NAME": {
             "LABEL": "Asset name",
             "PLACEHOLDER": "Enter the asset name"
@@ -80,7 +83,8 @@
             "SUCCESS": "Asset saved successfully!",
             "ERROR": "An error occurred while saving the record. Please try again later."
         },
-        "BUTTON_SAVE": "Save Asset"
+        "BUTTON_SAVE": "Save Asset",
+        "NO_CHANGES": "You have not made any changes yet."
     },
     "LIST_ASSETS": {
         "NO_DATA": {

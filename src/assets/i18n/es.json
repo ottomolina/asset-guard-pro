@@ -56,7 +56,10 @@
         "TITLE": "Inicio"
     },
     "FORM_ASSET": {
-        "TITLE": "Crear activo",
+        "TITLE": {
+            "NEW": "Crear activo",
+            "EDIT": "Modificar activo"
+        },
         "NAME": {
             "LABEL": "Nombre del activo",
             "PLACEHOLDER": "Ingresa el nombre del activo"
@@ -80,7 +83,8 @@
             "SUCCESS": "Activo guardado exitosamente!",
             "ERROR": "Ha ocurrido un error mientras el registro se guardaba, reintenta más tarde."
         },
-        "BUTTON_SAVE": "Guardar activo"
+        "BUTTON_SAVE": "Guardar activo",
+        "NO_CHANGES": "Aún no has realizado ningún cambio."
     },
     "LIST_ASSETS": {
         "NO_DATA": {
