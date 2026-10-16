@@ -24,6 +24,7 @@
         </ion-button>
       </ion-buttons>
     </div>
+    @if (value === '') {
     <div class="ion-display-flex ion-flex-row ion-align-items-center" style="padding: 20px 16px; column-gap: 20px;">
       <ion-toggle class="toggle-remove-background"
                   [(ngModel)]="valueToggle"
@@ -34,6 +35,7 @@
         <span class="span-toggle-description">{{'APP.BUTTON_UPLOAD.TOGGLE.DESCRIPTION' | translate}}</span>
       </div>
     </div>
+    }
     <div class="ion-display-flex ion-flex-column ion-justify-content-center ion-align-items-center">
       
       <ion-img [src]="originalImage" class="preview-img" 
