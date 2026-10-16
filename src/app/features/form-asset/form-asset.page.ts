@@ -28,6 +28,8 @@ export class FormAssetPage implements OnInit {
   private assetService = inject(AssetsService);
 
   public title: string = ''
+  public asset: AssetDetail | null;
+  public image: string = '';
   
   public form: FormGroup
   constructor(
@@ -37,12 +39,16 @@ export class FormAssetPage implements OnInit {
   }
   
   ngOnInit() {
+    this.asset = this.nav.getData<AssetDetail>();
+    if(this.asset) {
+      this.image = this.asset.image;
+    }
     this.form = this.formBuilder.group({
-      name: ['' , [Validators.required, Validators.minLength(2), Validators.maxLength(64)]],
-      serial: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(20)]],
-      location: ['', Validators.required],
-      department: ['', Validators.required],
-      image: ['', [Validators.required]]
+      name:       [this.asset ? this.asset.name         : '', [Validators.required, Validators.minLength(2), Validators.maxLength(64)]],
+      serial:     [this.asset ? this.asset.serialNumber : '', [Validators.required, Validators.minLength(4), Validators.maxLength(20)]],
+      location:   [this.asset ? this.asset.location     : '', [Validators.required]],
+      department: [this.asset ? this.asset.department   : '', [Validators.required]],
+      image:      [this.asset ? this.asset.image        : '', [Validators.required]]
     });
   }
 
@@ -56,40 +62,71 @@ export class FormAssetPage implements OnInit {
 
   private getAssetData(): AssetDetail | undefined {
     const { name, serial, location, department, image } = this.form.value;
-    if(this.form.invalid) {
+    if(this.asset && (
+      this.asset.name === name &&
+      this.asset.serialNumber === serial &&
+      this.asset.location === location &&
+      this.asset.department === department &&
+      this.asset.image === image )
+    ) {
+      this.alert.toast(this.translate.instant('FORM_ASSET.NO_CHANGES'));
+      return undefined;
+    } else if(this.form.invalid) {
       return undefined;
     }
     const asset = new AssetDetail();
-    asset.name = name;
-    asset.serialNumber = serial;
-    asset.location = location;
-    asset.department = department;
-    asset.state = true;
-    asset.status = 0;
-    asset.loadStatus = 'pending';
+    if(!this.asset || (this.asset && this.asset.name !== name)) {
+      asset.name = name;
+    }
+    if(!this.asset || (this.asset && this.asset.serialNumber !== serial)) {
+      asset.serialNumber = serial;
+    }
+    if(!this.asset || (this.asset && this.asset.location !== location)) {
+      asset.location = location;
+    }
+    if(!this.asset || (this.asset && this.asset.department !== department)) {
+      asset.department = department;
+    }
+    if(!this.asset) {
+      asset.state = true;
+      asset.status = 0;
+    }
+    if(!this.asset || (this.asset && this.asset.image !== image)) {
+      asset.loadStatus = 'pending';
+    }
     return asset;
   }
 
   public async saveAsset() {
     let ref;
+    let id: string = '';
     try {
       const data = this.getAssetData();
       if(!data) {
         return;
       }
       await this.loading.show();
-      ref = await this.assetService.add(data);
+      if(!this.asset) {
+        ref = await this.assetService.add(data);
+        id = ref.id;
+      } else {
+        ref = await this.assetService.update(this.asset.id!, data);
+        id = this.asset.id!;
+      }
 
-      this.loading.changeMessage(this.translate.instant('FORM_ASSET.MESSAGES.UPLOAD_IMAGE'));
+      if(!this.asset || (this.asset && this.asset.image !== this.form.value.image)) {
+        this.loading.changeMessage(this.translate.instant('FORM_ASSET.MESSAGES.UPLOAD_IMAGE'));
 
-      const image = await this.imageService.uploadToCloudinary(this.form.value.image);
-      this.loading.changeMessage(this.translate.instant('FORM_ASSET.MESSAGES.FINISH'));
-
-      const asset = new AssetDetail();
-      asset.image = image.secure_url;
-      asset.loadStatus = 'completed';
-
-      await this.assetService.update(ref.id, asset);
+        const image = await this.imageService.uploadToCloudinary(this.form.value.image);
+        this.loading.changeMessage(this.translate.instant('FORM_ASSET.MESSAGES.FINISH'));
+  
+        const asset = new AssetDetail();
+        asset.image = image.secure_url;
+        asset.loadStatus = 'completed';
+  
+        await this.assetService.update(id, asset);
+        this.asset && (this.asset.image = asset.image);
+      }
       
       await this.loading.dismiss();
       await this.alert.toast(this.translate.instant('FORM_ASSET.MESSAGES.SUCCESS'));
@@ -99,7 +136,11 @@ export class FormAssetPage implements OnInit {
       }, 100);
 
     } catch(error) {
-      ref && await this.assetService.delete(ref.id);
+      if(this.asset) {
+        await this.assetService.update(this.asset.id!, this.asset);
+      } else {
+        id !== '' && await this.assetService.delete(id);
+      }
       await this.loading.dismiss();
       console.error('error', error);
       this.alert.error(this.translate.instant('FORM_ASSET.MESSAGES.ERROR'));

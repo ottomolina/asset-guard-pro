@@ -5,7 +5,7 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <app-container>
-    <h2>{{'FORM_ASSET.TITLE' | translate}}</h2>
+    <h2 class="title-page">{{(asset ? 'FORM_ASSET.TITLE.EDIT' : 'FORM_ASSET.TITLE.NEW') | translate}}</h2>
 
     <form [formGroup]="form" (ngSubmit)="saveAsset()">
       <app-input [label]="'FORM_ASSET.NAME.LABEL' | translate"
@@ -30,7 +30,8 @@
 
       <app-button-upload (onLoadImage)="loadImage($event)"
                 [required]="true"
-                [errorMessage]="'FORM_ASSET.MESSAGES.IMAGE_REQUIRED' | translate">
+                [errorMessage]="'FORM_ASSET.MESSAGES.IMAGE_REQUIRED' | translate"
+                [value]="image">
       </app-button-upload>
       
       <app-button expand="block"
