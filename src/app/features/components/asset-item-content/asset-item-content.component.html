@@ -4,6 +4,6 @@
     <span>{{ item.serialNumber }}</span>
   </div>
   <div class="ion-display-flex ion-flex-row-reverse ion-flex-1 ion-align-items-center">
-    <span class="status-dot" [ngClass]="item.status | assetStatusLabel"></span>
+    <span class="status-dot" [ngClass]="item.status | assetStatusLabel:true"></span>
   </div>
 </div>

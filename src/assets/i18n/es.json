@@ -103,7 +103,7 @@
             "UPDATE": "Editar activo"
         },
         "STATUS_TEXT": {
-            "ACTIVE": "Activo",
+            "ACTIVE": "Operacional",
             "REPAIR": "En reparación",
             "UNFUNCTIONAL": "No funcional"
         },
