@@ -103,8 +103,8 @@
             "UPDATE": "Edit asset"
         },
         "STATUS_TEXT": {
-            "ACTIVE": "Active",
-            "REPAIR": "In repair",
+            "ACTIVE": "Operational",
+            "REPAIR": "Repair",
             "UNFUNCTIONAL": "Non-functional"
         },
         "NO_DATA": {

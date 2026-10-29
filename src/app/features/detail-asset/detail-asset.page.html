@@ -22,8 +22,8 @@
                     </div>
                     <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
                         <ion-label>{{'DETAIL_ASSET.STATUS' | translate}}</ion-label>
-                        <ion-label class="status-badge" [ngClass]="item.status | assetStatusLabel">
-                            {{('DETAIL_ASSET.STATUS_TEXT.'+(item.status|assetStatusLabel).toUpperCase()) | translate}}
+                        <ion-label class="status-badge" [ngClass]="item.status | assetStatusLabel:true">
+                            {{item.status | assetStatusLabel}}
                         </ion-label>
                     </div>
                     <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
