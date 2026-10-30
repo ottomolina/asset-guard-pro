@@ -1,0 +1,29 @@
+<div class="custom-input-wrapper" [class.has-error]="isInvalid">
+  <ion-item lines="none" class="ion-margin-vertical glass-input">
+    <ion-select [placeholder]="placeholder"
+                [(ngModel)]="value"
+                (ionChange)="onSelectionChange($event)"
+                (ionDismiss)="onSelectionDismiss()"
+                [interface]="'popover'"
+                [interfaceOptions]="customPopoverOptions"
+                [label]="label"
+                labelPlacement="stacked"
+                [selectedText]="getSelectedText() | translate"
+                [id]="id"
+              >
+      @for (item of itemsOption; track $index) {
+        <ion-select-option [value]="item.value">{{item.text | translate}}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  @if (isInvalid) {
+    <ng-container>
+      @if (ngControl.errors) {
+      <span class="error-message">
+        {{getError}}
+      </span>
+      }
+    </ng-container>
+  }
+</div>

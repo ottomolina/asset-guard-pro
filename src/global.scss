@@ -194,3 +194,57 @@ ion-loading.glass-loading {
     --color: #ffffff;
     padding-top: 10px;
 }
+
+.selector-centered {
+    --width: 280px;
+    --max-height: 300px;
+  
+    .popover-content {
+        border-radius: 12px;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    ion-radio-group {
+        .radio-icon { display: none; } 
+    }
+}
+
+.glass-select-popover {
+  --background: rgba(25, 48, 88, 0.9);
+  --color: #ffffff;
+
+  ::part(content) {
+    --background: rgba(25, 48, 88, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  ion-select-popover {
+    --background: transparent;
+    background: transparent;
+
+    ion-list, ion-radio-group {
+      background: transparent;
+    }
+  }
+
+  ion-item {
+    --background: transparent;
+    --color: #ffffff;
+
+    &::part(native) {
+      --background: transparent;
+    }
+
+    &:hover, &.item-radio-checked {
+      --background: rgba(255, 255, 255, 0.95);
+      --background-focused: rgba(255, 255, 255, 0.95);;
+      --color: #ffffff;
+    }
+  }
+}
