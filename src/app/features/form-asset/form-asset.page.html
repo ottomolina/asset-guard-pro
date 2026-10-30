@@ -27,6 +27,12 @@
                 [placeholder]="'FORM_ASSET.DEPARTMENT.PLACEHOLDER' | translate"
                 formControlName="department">
       </app-input>
+      
+      <app-select [label]="'FORM_ASSET.STATUS.LABEL' | translate"
+                  [placeholder]="'FORM_ASSET.STATE.PLACEHOLDER' | translate"
+                  [itemsOption]="selectOptions"
+                  formControlName="status">
+      </app-select>
 
       <app-button-upload (onLoadImage)="loadImage($event)"
                 [required]="true"

@@ -76,6 +76,10 @@
             "LABEL": "Department",
             "PLACEHOLDER": "Enter the department"
         },
+        "STATUS": {
+            "LABEL": "Status",
+            "PLACEHOLDER": "Select a status"
+        },
         "MESSAGES": {
             "IMAGE_REQUIRED": "An image is required.",
             "UPLOAD_IMAGE": "Uploading image...",

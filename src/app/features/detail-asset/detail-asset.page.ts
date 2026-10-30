@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonImg, IonLabel } from '@ionic/angular/standalone';
 import { TranslatePipe } from '@ngx-translate/core';
-import { map, startWith, catchError, of } from 'rxjs';
+import { map, startWith, catchError, of, filter } from 'rxjs';
 
 import { HeaderComponent, ContainerComponent, ButtonComponent } from 'src/app/shared/components';
 import { NavigationService } from 'src/app/shared/modules';
@@ -56,7 +56,10 @@ export class DetailAssetPage implements OnInit {
   }
 
   public async goToFormAsset() {
-    const asset = await firstValueFrom(this.data$);
+    const asset = await firstValueFrom(this.data$.pipe(
+      filter(state => !state.loading && state.data !== null),
+      map(state => state.data)
+    ));
     this.nav.navigateForward('form-asset', asset);
   }
 
