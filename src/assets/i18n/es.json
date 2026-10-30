@@ -76,6 +76,10 @@
             "LABEL": "Departamento",
             "PLACEHOLDER": "Ingresa el departamento"
         },
+        "STATUS": {
+            "LABEL": "Estado",
+            "PLACEHOLDER": "Selecciona un estado"
+        },
         "MESSAGES": {
             "IMAGE_REQUIRED": "Es obligatorio cargar una imagen.",
             "UPLOAD_IMAGE": "Subiendo imagen...",

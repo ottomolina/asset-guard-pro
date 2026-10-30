@@ -6,18 +6,19 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { addIcons } from 'ionicons';
 import { cameraOutline } from 'ionicons/icons';
 
-import { HeaderComponent, ContainerComponent, InputComponent, ButtonUploadComponent, ButtonComponent } from "src/app/shared/components";
+import { HeaderComponent, ContainerComponent, InputComponent, ButtonUploadComponent, ButtonComponent, SelectComponent } from "src/app/shared/components";
 import { AlertService, ImageService, LanguageService, LoadingService, NavigationService } from 'src/app/shared/modules';
 import { AssetDetail } from 'src/app/core/models';
 import { AssetsService } from 'src/app/core/services';
+import { SelectOption } from 'src/app/shared/interfaces/select-option';
 
 @Component({
   selector: 'app-form-asset',
   templateUrl: './form-asset.page.html',
   styleUrls: ['./form-asset.page.scss'],
   standalone: true,
-  imports: [IonContent, CommonModule, FormsModule, ReactiveFormsModule, HeaderComponent, ContainerComponent, 
-    TranslatePipe, InputComponent, ButtonUploadComponent, ButtonComponent]
+  imports: [IonContent, CommonModule, FormsModule, ReactiveFormsModule, HeaderComponent, ContainerComponent,
+    TranslatePipe, InputComponent, ButtonUploadComponent, ButtonComponent, SelectComponent]
 })
 export class FormAssetPage implements OnInit {
   private nav = inject(NavigationService);
@@ -30,6 +31,11 @@ export class FormAssetPage implements OnInit {
   public title: string = ''
   public asset: AssetDetail | null;
   public image: string = '';
+  public selectOptions: Array<SelectOption> = [
+    { value: 0, text: 'DETAIL_ASSET.STATUS_TEXT.ACTIVE' },
+    { value: 1, text: 'DETAIL_ASSET.STATUS_TEXT.REPAIR' },
+    { value: 2, text: 'DETAIL_ASSET.STATUS_TEXT.UNFUNCTIONAL' },
+  ];
   
   public form: FormGroup
   constructor(
@@ -48,7 +54,8 @@ export class FormAssetPage implements OnInit {
       serial:     [this.asset ? this.asset.serialNumber : '', [Validators.required, Validators.minLength(4), Validators.maxLength(20)]],
       location:   [this.asset ? this.asset.location     : '', [Validators.required]],
       department: [this.asset ? this.asset.department   : '', [Validators.required]],
-      image:      [this.asset ? this.asset.image        : '', [Validators.required]]
+      image:      [this.asset ? this.asset.image        : '', [Validators.required]],
+      status:     [this.asset ? this.asset.status       : '', [Validators.required]]
     });
   }
 
@@ -61,13 +68,15 @@ export class FormAssetPage implements OnInit {
   }
 
   private getAssetData(): AssetDetail | undefined {
-    const { name, serial, location, department, image } = this.form.value;
+    const { name, serial, location, department, image, status } = this.form.value;
     if(this.asset && (
       this.asset.name === name &&
       this.asset.serialNumber === serial &&
       this.asset.location === location &&
       this.asset.department === department &&
-      this.asset.image === image )
+      this.asset.image === image &&
+      this.asset.status === status
+      )
     ) {
       this.alert.toast(this.translate.instant('FORM_ASSET.NO_CHANGES'));
       return undefined;
@@ -87,9 +96,11 @@ export class FormAssetPage implements OnInit {
     if(!this.asset || (this.asset && this.asset.department !== department)) {
       asset.department = department;
     }
+    if(!this.asset || (this.asset && this.asset.status !== status)) {
+      asset.status = status;
+    }
     if(!this.asset) {
       asset.state = true;
-      asset.status = 0;
     }
     if(!this.asset || (this.asset && this.asset.image !== image)) {
       asset.loadStatus = 'pending';

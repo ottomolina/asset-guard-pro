@@ -51,7 +51,7 @@ export class AssetsService {
     if(serialNumber) {
       dataToUpdate.serialNumber = serialNumber;
     }
-    if(status) {
+    if(status !== null && status !== undefined) {
       dataToUpdate.status = status;
     }
     if(location) {
