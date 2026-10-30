@@ -1,6 +1,5 @@
 <div class="custom-input-wrapper" [class.has-error]="isInvalid">
     <ion-item lines="none" class="ion-margin-vertical glass-input">
-        <ion-label position="stacked">{{label}}</ion-label>
         <ion-input [type]="type"
                 [readonly]="readonly"
                 [inputmode]="inputMode"
@@ -11,6 +10,8 @@
                 [placeholder]="placeholder"
                 [maxlength]="maxLength"
                 (click)="onPress.emit()"
+                [label]="label"
+                labelPlacement="stacked"
                 #input
                 [id]="id">
         </ion-input>
