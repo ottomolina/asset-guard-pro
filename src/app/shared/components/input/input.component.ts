@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, inject, Input, Optional, Output, Self, ViewChild } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NgControl } from '@angular/forms';
-import { IonInput, IonItem, IonLabel } from "@ionic/angular/standalone";
+import { IonInput, IonItem } from "@ionic/angular/standalone";
 import { FormService } from '../../modules';
 
 @Component({
   selector: 'app-input',
   templateUrl: './input.component.html',
   styleUrls: ['./input.component.scss'],
-  imports: [IonInput, CommonModule, FormsModule, IonItem, IonLabel],
+  imports: [IonInput, CommonModule, FormsModule, IonItem],
   standalone: true
 })
 export class InputComponent implements ControlValueAccessor {
