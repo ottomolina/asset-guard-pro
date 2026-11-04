@@ -60,7 +60,7 @@ export class AssetsService {
     if(department) {
       dataToUpdate.department = department;
     }
-    if(state) {
+    if(state !== null && state !== undefined) {
       dataToUpdate.state = state;
     }
     if(loadStatus) {
