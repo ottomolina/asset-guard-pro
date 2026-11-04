@@ -48,7 +48,10 @@ export class AuthPage implements OnInit {
   
   public async login() {
     if (!this.model.email || !this.model.password) {
-      this.alert.toast(this.translate.instant('LOGIN.MESSAGES.NO_CREDENTIALS'), 'warning');
+      this.alert.toast({
+        message: this.translate.instant('LOGIN.MESSAGES.NO_CREDENTIALS'),
+        color: 'warning'
+      });
       return;
     }
     await this.loading.show(this.translate.instant('LOGIN.MESSAGES.LOADING'));
@@ -78,7 +81,7 @@ export class AuthPage implements OnInit {
       translateKey = 'LOGIN.MESSAGES.TOO_MANY_REQUESTS';
     }
     const message = this.translate.instant(translateKey);
-    this.alert.toast(message, 'danger');
+    this.alert.toast({ message, color: 'danger' });
   }
 
 }

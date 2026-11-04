@@ -78,7 +78,7 @@ export class FormAssetPage implements OnInit {
       this.asset.status === status
       )
     ) {
-      this.alert.toast(this.translate.instant('FORM_ASSET.NO_CHANGES'));
+      this.alert.toast({ message: this.translate.instant('FORM_ASSET.NO_CHANGES') });
       return undefined;
     } else if(this.form.invalid) {
       return undefined;
@@ -140,7 +140,7 @@ export class FormAssetPage implements OnInit {
       }
       
       await this.loading.dismiss();
-      await this.alert.toast(this.translate.instant('FORM_ASSET.MESSAGES.SUCCESS'));
+      await this.alert.toast({ message: this.translate.instant('FORM_ASSET.MESSAGES.SUCCESS') });
 
       setTimeout(() => {
         this.backToHome();

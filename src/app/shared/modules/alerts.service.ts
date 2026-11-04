@@ -1,7 +1,18 @@
 import { inject, Injectable } from '@angular/core';
-import { AlertController, ToastController } from '@ionic/angular/standalone';
+import { AlertController, ToastButton, ToastController } from '@ionic/angular/standalone';
 import { Color } from '../interfaces';
 import { LanguageService } from './language.service';
+import { interval, Subscription, take } from 'rxjs';
+
+export interface ToastConfig {
+    message: string;
+    duration?: number;
+    countdown?: number;
+    color?: Color;
+    buttonIcon?: string;
+    buttonText?: string;
+    onClicButton?: () => void;
+}
 
 @Injectable({
     providedIn: 'root'
@@ -11,15 +22,56 @@ export class AlertService {
     private alertController = inject(AlertController);
     private translate = inject(LanguageService);
 
-    public async toast(message: string, color?: Color, duration=3000) {
+    public async toast(config: ToastConfig) {
+        let timerSubscription: Subscription | null = null;
+        const initialSeconds = config.countdown;
+
+        const getFormattedMessage = (secsRemaining: number) => {
+            return `${config.message} (${secsRemaining}s)`;
+        };
+
+        const buttons: ToastButton[] = [];
+
+        if (config.buttonText && config.onClicButton) {
+            buttons.push({
+                icon: config.buttonIcon || undefined,
+                text: config.buttonText,
+                handler: () => {
+                    if (timerSubscription) timerSubscription.unsubscribe();
+                    config.onClicButton!();
+                }
+            });
+        }
+
         const toast = await this.toastCtrl.create({
-            message,
+            message: initialSeconds ? getFormattedMessage(initialSeconds) : config.message,
             swipeGesture: 'vertical',
-            duration: duration,
+            duration: initialSeconds ? undefined : (config.duration || 4000),
             position: 'bottom',
-            color
+            color: config.color || undefined,
+            buttons: buttons.length > 0 ? buttons : undefined
         });
+
         await toast.present();
+
+        if (initialSeconds && initialSeconds > 0) {
+            let currentSecs = initialSeconds;
+            const timer$ = interval(1000).pipe(take(initialSeconds));
+            timerSubscription = timer$.subscribe({
+                next: () => {
+                    currentSecs--;
+                    toast.message = getFormattedMessage(currentSecs);
+                },
+                complete: () => {
+                    toast.dismiss();
+                }
+            });
+            toast.onDidDismiss().then(() => {
+                if (timerSubscription) {
+                    timerSubscription.unsubscribe();
+                }
+            });
+        }
     }
 
     private async alert(message: string,
