@@ -6,7 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { map, startWith, catchError, of, filter } from 'rxjs';
 
 import { HeaderComponent, ContainerComponent, ButtonComponent } from 'src/app/shared/components';
-import { NavigationService } from 'src/app/shared/modules';
+import { AlertService, LanguageService, LoadingService, NavigationService } from 'src/app/shared/modules';
 import { AssetDetail } from 'src/app/core/models';
 import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
 import { AssetsService } from 'src/app/core/services';
@@ -30,6 +30,10 @@ interface DataObservable {
 export class DetailAssetPage implements OnInit {
   private nav = inject(NavigationService);
   private assetService = inject(AssetsService);
+  private loading = inject(LoadingService);
+  private translate = inject(LanguageService);
+  private alert = inject(AlertService);
+
   public data$: Observable<DataObservable>;
   public id: string | null;
 
@@ -55,12 +59,74 @@ export class DetailAssetPage implements OnInit {
     this.nav.back();
   }
 
-  public async goToFormAsset() {
-    const asset = await firstValueFrom(this.data$.pipe(
+  private async getAsset(): Promise<AssetDetail|null> {
+    return firstValueFrom(this.data$.pipe(
       filter(state => !state.loading && state.data !== null),
       map(state => state.data)
     ));
+  }
+
+  public async goToFormAsset() {
+    const asset = await this.getAsset();
     this.nav.navigateForward('form-asset', asset);
+  }
+
+  public async eventArchive() {
+    this.alert.confirm(
+      this.translate.instant('DETAIL_ASSET.MESSAGES.CONFIRM_ARCHIVE.DESCRIPTION'),
+      this.translate.instant('DETAIL_ASSET.MESSAGES.CONFIRM_ARCHIVE.TITLE'),
+      () => { this.processArchive() }
+    )
+  }
+
+  public async processArchive() {
+    try {
+      await this.loading.show();
+      const item = await this.getAsset();
+      if(!item) {
+        this.alert.error(this.translate.instant('APP.MESSAGES.UNEXPECTED_ERROR'));
+        await this.loading.dismiss();
+        return;
+      }
+      const { id } = item;
+      const asset = new AssetDetail();
+      asset.state = false;
+      await this.assetService.update(id!, asset);
+      await this.loading.dismiss();
+      await this.alert.toast({
+        message: this.translate.instant('DETAIL_ASSET.MESSAGES.SUCCESS_ARCHIVE'),
+        countdown: 5,
+        buttonText: this.translate.instant('APP.BUTTONS.UNDO'),
+        onClicButton: () => {this.undoArchiveAsset()}
+      });
+      setTimeout(() => {
+        this.nav.back();
+      }, 750);
+
+    } catch(error) {
+      await this.loading.dismiss();
+      console.error('error', error);
+      this.alert.error(this.translate.instant('FORM_ASSET.MESSAGES.ERROR'));
+    }
+  }
+
+  private async undoArchiveAsset() {
+    try {
+      const item = await this.getAsset();
+      if(!item) {
+        this.alert.error(this.translate.instant('APP.MESSAGES.UNEXPECTED_ERROR'));
+        return;
+      }
+      const { id } = item;
+      const asset = new AssetDetail();
+      asset.state = true;
+      await this.assetService.update(id!, asset);
+    } catch(error) {
+      console.error('error', error);
+      this.alert.toast({
+        message: this.translate.instant('DETAIL_ASSET.MESSAGES.ERROR_UNDO_ARCHIVE')
+      });
+    }
   }
 
 }

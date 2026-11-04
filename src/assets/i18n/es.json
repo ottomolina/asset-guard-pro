@@ -6,7 +6,8 @@
             "OK": "Aceptar",
             "CANCEL": "Cancelar",
             "YES": "Si",
-            "NO": "No"
+            "NO": "No",
+            "UNDO": "Deshacer"
         },
         "ERRORS-FORM": {
             "REQUIRED": "Este campo es obligatorio.",
@@ -35,6 +36,9 @@
                 "TRANSPARENT": "Transparente"
             },
             "LOADING_ERASE_BACKGROUND": "Borrando fondo...<br><small>Generando vista previa (sin fondo)</small>"
+        },
+        "MESSAGES": {
+            "UNEXPECTED_ERROR": "Ocurrió un error inesperado y no se ha podido procesar la acción."
         }
     },
     "LOGIN": {
@@ -104,7 +108,8 @@
         "LOCATION": "Ubicación",
         "DEPARTMENT": "Departamento",
         "BUTTONS": {
-            "UPDATE": "Editar activo"
+            "UPDATE": "Editar",
+            "ARCHIVE": "Archivar"
         },
         "STATUS_TEXT": {
             "ACTIVE": "Operacional",
@@ -116,6 +121,14 @@
             "DESCRIPTION": "El ID del activo proporcionado no existe o fue eliminado. Por favor verifica el ID e inténtalo de nuevo.",
             "SHOW_ID": "ID buscado: {{id}}",
             "BUTTON_BACK": "Regresar al listado"
+        },
+        "MESSAGES": {
+            "CONFIRM_ARCHIVE": {
+                "TITLE": "¿Archivar activo?",
+                "DESCRIPTION": "Este registro dejará de mostrarse en la lista principal, pero su historial se mantendrá en el sistema. ¿Deseas continuar?"
+            },
+            "SUCCESS_ARCHIVE": "Activo archivado correctamente!",
+            "ERROR_UNDO_ARCHIVE": "Ocurrió un error al deshacer la acción."
         }
     }
 }

@@ -105,3 +105,9 @@
 .glass-card h2 {
     text-transform: capitalize;
 }
+
+::ng-deep app-button {
+    ion-button {
+        width: 110px !important;
+    }
+}

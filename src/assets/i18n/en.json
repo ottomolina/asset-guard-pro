@@ -6,7 +6,8 @@
             "OK": "Ok",
             "CANCEL": "Cancel",
             "YES": "Yes",
-            "NO": "No"
+            "NO": "No",
+            "UNDO": "Undo"
         },
         "ERRORS-FORM": {
             "REQUIRED": "This field is required.",
@@ -35,6 +36,9 @@
                 "TRANSPARENT": "Transparent"
             },
             "LOADING_ERASE_BACKGROUND": "Removing background...<br><small>Generating preview (no background)</small>"
+        },
+        "MESSAGES": {
+            "UNEXPECTED_ERROR": "An unexpected error occurred and the action could not be processed."
         }
     },
     "LOGIN": {
@@ -104,7 +108,8 @@
         "LOCATION": "Location",
         "DEPARTMENT": "Department",
         "BUTTONS": {
-            "UPDATE": "Edit asset"
+            "UPDATE": "Edit",
+            "ARCHIVE": "Archive"
         },
         "STATUS_TEXT": {
             "ACTIVE": "Operational",
@@ -116,6 +121,14 @@
             "DESCRIPTION": "The provided asset ID does not exist or was deleted. Please verify the ID and try again.",
             "SHOW_ID": "Searched ID: {{id}}",
             "BUTTON_BACK": "Back to list"
+        },
+        "MESSAGES": {
+            "CONFIRM_ARCHIVE": {
+                "TITLE": "Archive asset?",
+                "DESCRIPTION": "This record will no longer be displayed in the main list, but its history will remain in the system. Do you want to continue?"
+            },
+            "SUCCESS_ARCHIVE": "Asset archived successfully!",
+            "ERROR_UNDO_ARCHIVE": "An error occurred while undoing the action."
         }
     }
 }
