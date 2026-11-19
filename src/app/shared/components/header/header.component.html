@@ -15,6 +15,11 @@
           <ion-icon slot="icon-only" icon="add"></ion-icon>
         </ion-button>
       }
+      @if (close) {
+        <ion-button color="light" (click)="eventClose()">
+          <ion-icon slot="icon-only" icon="close"></ion-icon>
+        </ion-button>
+      }
     </ion-buttons>
 
     @if (showTitle) {

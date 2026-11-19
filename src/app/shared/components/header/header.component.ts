@@ -2,7 +2,7 @@ import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular
 import { IonHeader, IonToolbar, IonTitle, IonButtons, IonIcon, IonButton, Platform } from "@ionic/angular/standalone";
 import { TranslatePipe } from '@ngx-translate/core';
 import { addIcons } from 'ionicons';
-import { add, arrowBackOutline, chevronBackOutline } from 'ionicons/icons';
+import { add, arrowBackOutline, chevronBackOutline, close } from 'ionicons/icons';
 
 @Component({
   selector: 'app-header',
@@ -16,16 +16,18 @@ export class HeaderComponent  implements OnInit {
   
   @Input() public back: boolean = false;
   @Input() public add: boolean = false;
+  @Input() public close: boolean = false;
 
   @Output() onBack = new EventEmitter();
   @Output() onAdd = new EventEmitter();
+  @Output() onClose = new EventEmitter();
 
   private platform = inject(Platform);
 
   public backIcon = this.platform.is('ios') ? chevronBackOutline : arrowBackOutline;
 
   constructor() {
-    addIcons({ add })
+    addIcons({ add, close })
    }
 
   ngOnInit() {}
@@ -39,6 +41,10 @@ export class HeaderComponent  implements OnInit {
       document.activeElement.blur();
     }
     this.onAdd.emit();
+  }
+
+  public eventClose() {
+    this.onClose.emit();
   }
 
 }
