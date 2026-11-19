@@ -39,6 +39,11 @@
         },
         "MESSAGES": {
             "UNEXPECTED_ERROR": "Ocurrió un error inesperado y no se ha podido procesar la acción."
+        },
+        "SERVICES": {
+            "SHARE": {
+                "TITLE_DIALOG_IMAGE": "Compartir mediante"
+            }
         }
     },
     "LOGIN": {

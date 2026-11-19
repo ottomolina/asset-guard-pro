@@ -39,6 +39,11 @@
         },
         "MESSAGES": {
             "UNEXPECTED_ERROR": "An unexpected error occurred and the action could not be processed."
+        },
+        "SERVICES": {
+            "SHARE": {
+                "TITLE_DIALOG_IMAGE": "Share via"
+            }
         }
     },
     "LOGIN": {
