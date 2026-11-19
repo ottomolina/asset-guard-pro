@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Camera, EncodingType, MediaTypeSelection } from '@capacitor/camera';
-import libheif from 'libheif-js';
+import heic2any from 'heic2any';
 import { PlatformService } from 'src/app/shared/modules';
 
 export interface ProcessedPhoto {
@@ -64,7 +64,7 @@ export class CameraService {
     throw new Error('It was not possible to process the selected image.');
   }
 
-  // PWA / Web Flow: Allows HEIC y process with libheif-js
+  // PWA / Web Flow: Allows HEIC y process with heic2any
   private async selectFromGalleryOnWeb(): Promise<ProcessedPhoto | null> {
     return new Promise((resolve, reject) => {
       const input = document.createElement('input');
@@ -84,14 +84,14 @@ export class CameraService {
         try {
           let finalBlob: Blob = file;
           if (isHeic) {
-            finalBlob = await this.convertHeicToJpg(file);
+            finalBlob = await this.convertHeicToImage(file) as Blob;
           }
 
           resolve({
             webPath: URL.createObjectURL(finalBlob)
           });
         } catch (error) {
-          console.error('Error processing image with libheif-js:', error);
+          console.error('Error processing image with heic2any:', error);
           reject(error);
         }
       };
@@ -101,44 +101,13 @@ export class CameraService {
     });
   }
 
-  private convertHeicToJpg = async (file: File): Promise<Blob> => {
-    const arrayBuffer = await file.arrayBuffer();
-    const decoder = new libheif.HeifDecoder();
-    const data = decoder.decode(arrayBuffer);
-
-    if (!data || data.length === 0) {
-      throw new Error('The HEIC file could not be decoded.');
-    }
-
-    const image = data[0];
-    const width = image.get_width();
-    const height = image.get_height();
-
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-
-    if (!ctx) {
-      throw new Error('Could not obtain the 2D context of the Canvas..');
-    }
-
-    const imageData = ctx.createImageData(width, height);
-    
-    await new Promise<void>((resolve) => {
-      image.display(imageData, () => resolve());
+  private async convertHeicToImage(heicBlob: Blob) {
+    const converted = await heic2any({
+      blob: heicBlob,
+      toType: 'image/png',
+      quality: 0.8
     });
-    ctx.putImageData(imageData, 0, 0);
-
-    return new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => {
-        if (blob) {
-          resolve(blob);
-        } else {
-          reject(new Error('Failed to create the JPEG Blob..'));
-        }
-      }, 'image/jpeg', 0.85);
-    });
-  };
+    return converted;
+  }
 
 }
