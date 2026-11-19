@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
-import { Capacitor } from '@capacitor/core';
+import { inject, Injectable } from '@angular/core';
 import { Camera, EncodingType, MediaTypeSelection } from '@capacitor/camera';
 import libheif from 'libheif-js';
+import { PlatformService } from 'src/app/shared/modules';
 
 export interface ProcessedPhoto {
   webPath: string;
@@ -11,6 +11,7 @@ export interface ProcessedPhoto {
   providedIn: 'root',
 })
 export class CameraService {
+  private platform = inject(PlatformService);
   
   public async takePhoto(): Promise<ProcessedPhoto> {
     try {
@@ -35,7 +36,7 @@ export class CameraService {
 
   public async selectFromGallery() {
     try {
-      const isWeb = !Capacitor.isNativePlatform();
+      const isWeb = !this.platform.isNativePlatform();
       if(isWeb) {
         return await this.selectFromGalleryOnWeb();
       } else {
