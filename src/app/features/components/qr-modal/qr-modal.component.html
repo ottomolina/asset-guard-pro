@@ -1,0 +1,34 @@
+
+<app-header [title]="'QR_MODAL.TITLE'"
+            [close]="true"
+            (onClose)="closeModal()">
+</app-header>
+
+<ion-content class="ion-padding ion-text-center" [fullscreen]="true">
+  <div class="qr-wrapper ion-margin-vertical">
+    @if (isLoading) {
+      <ion-spinner name="lines"></ion-spinner>
+    }
+    
+    @if (!isLoading) {
+      <ion-img [src]="qrImageUrl" alt="QR Code" class="qr-image"></ion-img>
+    }
+  </div>
+
+  <p class="ion-text-muted">{{'QR_MODAL.ID' | translate}}: {{ assetId }}</p>
+  <p class="ion-text-muted">{{'QR_MODAL.NAME' | translate}}: {{ name }}</p>
+
+  <div class="ion-display-flex ion-flex-row ion-justify-content-center">
+    <app-button (onPress)="shareQr()"
+                [disabled]="isLoading"
+                [label]="'APP.BUTTONS.SHARE'"
+                [customClass]="'button-glass'">
+    </app-button>
+
+    <app-button (onPress)="downloadQr()"
+                [disabled]="isLoading"
+                [label]="'APP.BUTTONS.SAVE'"
+                [customClass]="'button-glass'">
+    </app-button>
+  </div>
+</ion-content>

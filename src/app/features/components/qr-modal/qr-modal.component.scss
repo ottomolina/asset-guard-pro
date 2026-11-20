@@ -1,0 +1,13 @@
+
+.qr-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.qr-image {
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
