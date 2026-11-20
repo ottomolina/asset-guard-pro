@@ -7,7 +7,9 @@
             "CANCEL": "Cancel",
             "YES": "Yes",
             "NO": "No",
-            "UNDO": "Undo"
+            "UNDO": "Undo",
+            "SHARE": "Share",
+            "SAVE": "Save"
         },
         "ERRORS-FORM": {
             "REQUIRED": "This field is required.",
@@ -134,6 +136,18 @@
             },
             "SUCCESS_ARCHIVE": "Asset archived successfully!",
             "ERROR_UNDO_ARCHIVE": "An error occurred while undoing the action."
+        }
+    },
+    "QR_MODAL": {
+        "TITLE": "Asset QR Code",
+        "ID": "ID",
+        "NAME": "Name",
+        "TEXT_SHARE": "I'm sharing the following QR code with you.",
+        "MESSAGES": {
+            "ERROR_GENERATE": "An error occurred while generating the asset's QR code; please try again later.",
+            "ERROR_SHARING": "An error occurred while trying to share the QR code, please try again later.",
+            "ERROR_SAVING": "An error occurred while trying to save the image, please try again later.",
+            "SUCCESS_SAVING": "Image saved successfully!"
         }
     }
 }

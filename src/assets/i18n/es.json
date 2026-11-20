@@ -7,7 +7,9 @@
             "CANCEL": "Cancelar",
             "YES": "Si",
             "NO": "No",
-            "UNDO": "Deshacer"
+            "UNDO": "Deshacer",
+            "SHARE": "Compartir",
+            "SAVE": "Guardar"
         },
         "ERRORS-FORM": {
             "REQUIRED": "Este campo es obligatorio.",
@@ -134,6 +136,18 @@
             },
             "SUCCESS_ARCHIVE": "Activo archivado correctamente!",
             "ERROR_UNDO_ARCHIVE": "Ocurrió un error al deshacer la acción."
+        }
+    },
+    "QR_MODAL": {
+        "TITLE": "Código QR del activo",
+        "ID": "ID",
+        "NAME": "Nombre",
+        "TEXT_SHARE": "Te comparto el siguiente QR.",
+        "MESSAGES": {
+            "ERROR_GENERATE": "Ocurrió un error al generar el QR del activo, intenta más tarde.",
+            "ERROR_SHARING": "Ocurrió un error al intentar compartir el QR, intenta más tarde.",
+            "ERROR_SAVING": "Ocurrió un error al intentar guardar la imagen, intenta más tarde.",
+            "SUCCESS_SAVING": "Imagen guardada con éxito!"
         }
     }
 }
