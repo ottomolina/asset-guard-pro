@@ -10,7 +10,12 @@
             @if (data.loading) {
                 <skeleton-detail></skeleton-detail>
             }@else if (data.data; as item) {
-                <h2 class="title-page">{{'DETAIL_ASSET.TITLE' | translate}}</h2>
+                <div class="ion-display-flex ion-flex-row ion-justify-content-between ion-align-items-center">
+                    <h2 class="title-page">{{'DETAIL_ASSET.TITLE' | translate}}</h2>
+                    <app-button-icon [icon]="'qr-code-scan'"
+                                     (onPress)="generateQr()">
+                    </app-button-icon>
+                </div>
                 <div class="glass-card ion-display-flex ion-flex-column">
                     <ion-img [src]="item.image" class="img-asset ion-align-self-center"></ion-img>
                     

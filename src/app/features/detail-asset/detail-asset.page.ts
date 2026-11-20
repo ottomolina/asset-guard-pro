@@ -1,17 +1,17 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonImg, IonLabel } from '@ionic/angular/standalone';
+import { IonContent, IonImg, IonLabel, ModalController } from '@ionic/angular/standalone';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, startWith, catchError, of, filter } from 'rxjs';
 
-import { HeaderComponent, ContainerComponent, ButtonComponent } from 'src/app/shared/components';
+import { HeaderComponent, ContainerComponent, ButtonComponent, ButtonIconComponent } from 'src/app/shared/components';
 import { AlertService, LanguageService, LoadingService, NavigationService } from 'src/app/shared/modules';
 import { AssetDetail } from 'src/app/core/models';
 import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
 import { AssetsService } from 'src/app/core/services';
 import { firstValueFrom, Observable } from 'rxjs';
-import { SkeletonDetailComponent } from '../components';
+import { QrModalComponent, SkeletonDetailComponent } from '../components';
 
 interface DataObservable {
   loading: boolean;
@@ -25,7 +25,7 @@ interface DataObservable {
   styleUrls: ['./detail-asset.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, TranslatePipe, ContainerComponent, IonImg, IonLabel,
-    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent]
+    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent, ButtonIconComponent]
 })
 export class DetailAssetPage implements OnInit {
   private nav = inject(NavigationService);
@@ -33,6 +33,7 @@ export class DetailAssetPage implements OnInit {
   private loading = inject(LoadingService);
   private translate = inject(LanguageService);
   private alert = inject(AlertService);
+  private modalCtrl = inject(ModalController)
 
   public data$: Observable<DataObservable>;
   public id: string | null;
@@ -127,6 +128,21 @@ export class DetailAssetPage implements OnInit {
         message: this.translate.instant('DETAIL_ASSET.MESSAGES.ERROR_UNDO_ARCHIVE')
       });
     }
+  }
+
+  public async generateQr() {
+    const asset = await this.getAsset();
+
+    const modal = await this.modalCtrl.create({
+      component: QrModalComponent,
+      componentProps: {
+        assetId: asset!.id!,
+        name: asset!.name
+      },
+      backdropDismiss: false
+    });
+
+    await modal.present();
   }
 
 }
