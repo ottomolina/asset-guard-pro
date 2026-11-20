@@ -106,7 +106,7 @@
     text-transform: capitalize;
 }
 
-::ng-deep app-button {
+:host ::ng-deep app-button {
     ion-button {
         width: 110px !important;
     }
