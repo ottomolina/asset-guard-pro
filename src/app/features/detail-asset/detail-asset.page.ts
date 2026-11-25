@@ -11,7 +11,9 @@ import { AssetDetail } from 'src/app/core/models';
 import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
 import { AssetsService } from 'src/app/core/services';
 import { firstValueFrom, Observable } from 'rxjs';
-import { QrModalComponent, SkeletonDetailComponent } from '../components';
+import { AssetNotFoundComponent, QrModalComponent, SkeletonDetailComponent } from '../components';
+import { addIcons } from 'ionicons';
+import { qrCodeOutline } from 'ionicons/icons';
 
 interface DataObservable {
   loading: boolean;
@@ -25,7 +27,7 @@ interface DataObservable {
   styleUrls: ['./detail-asset.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, TranslatePipe, ContainerComponent, IonImg, IonLabel,
-    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent, ButtonIconComponent]
+    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent, ButtonIconComponent, AssetNotFoundComponent]
 })
 export class DetailAssetPage implements OnInit {
   private nav = inject(NavigationService);
@@ -37,8 +39,10 @@ export class DetailAssetPage implements OnInit {
 
   public data$: Observable<DataObservable>;
   public id: string | null;
+  public source: 'search' | 'qr';
 
   constructor() {
+    addIcons({ qrCodeOutline });
   }
 
   ngOnInit() {
@@ -46,6 +50,10 @@ export class DetailAssetPage implements OnInit {
   
   ionViewWillEnter() {
     const id = this.nav.getParamByName('id');
+    const data = this.nav.getData<{source:'search'|'qr'}>();
+    if(data) {
+      this.source = data.source;
+    }
     this.id = id;
     if(id) {
       this.data$ = this.assetService.getAssetById(id).pipe(
