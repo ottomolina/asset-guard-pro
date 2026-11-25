@@ -156,5 +156,11 @@
             "ERROR_SAVING": "An error occurred while trying to save the image, please try again later.",
             "SUCCESS_SAVING": "Image saved successfully!"
         }
+    },
+    "PERMISSIONS": {
+        "CAMERA_DENIED": {
+            "TITLE": "Camera permission required",
+            "MESSAGE": "AssetGuard Pro needs access to the camera to use this option. You can enable it in the settings and try again."
+        }
     }
 }

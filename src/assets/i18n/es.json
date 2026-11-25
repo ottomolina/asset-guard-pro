@@ -156,5 +156,11 @@
             "ERROR_SAVING": "Ocurrió un error al intentar guardar la imagen, intenta más tarde.",
             "SUCCESS_SAVING": "Imagen guardada con éxito!"
         }
+    },
+    "PERMISSIONS": {
+        "CAMERA_DENIED": {
+            "TITLE": "Permiso de cámara requerido",
+            "MESSAGE": "AssetGuard Pro necesita acceso a la cámara para utilizar esta opción. Puedes habilitarlo desde los ajustes para intentarlo de nuevo."
+        }
     }
 }
