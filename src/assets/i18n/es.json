@@ -162,5 +162,10 @@
             "TITLE": "Permiso de cámara requerido",
             "MESSAGE": "AssetGuard Pro necesita acceso a la cámara para utilizar esta opción. Puedes habilitarlo desde los ajustes para intentarlo de nuevo."
         }
+    },
+    "QR_BUTTON": {
+        "MESSAGES": {
+            "ERROR_SCANNING": "Ocurrió un error al realizar el escaneo, intenta más tarde."
+        }
     }
 }

@@ -162,5 +162,10 @@
             "TITLE": "Camera permission required",
             "MESSAGE": "AssetGuard Pro needs access to the camera to use this option. You can enable it in the settings and try again."
         }
+    },
+    "QR_BUTTON": {
+        "MESSAGES": {
+            "ERROR_SCANNING": "An error occurred while performing the scan, please try again later."
+        }
     }
 }
