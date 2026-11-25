@@ -125,9 +125,13 @@
         },
         "NO_DATA": {
             "TITLE": "What you were looking for was not found.",
-            "DESCRIPTION": "The provided asset ID does not exist or was deleted. Please verify the ID and try again.",
+            "DESCRIPTION": "The provided asset ID does not exist, is inactive or was deleted. Please check the ID and try again.",
             "SHOW_ID": "Searched ID: {{id}}",
             "BUTTON_BACK": "Back to list"
+        },
+        "NO_DATA_QR": {
+            "DESCRIPTION": "The asset associated with the QR code does not exist, is inactive, or has been deleted. Please check the label or try again.",
+            "SHOW_ID": "ID scanned: {{id}}"
         },
         "MESSAGES": {
             "CONFIRM_ARCHIVE": {

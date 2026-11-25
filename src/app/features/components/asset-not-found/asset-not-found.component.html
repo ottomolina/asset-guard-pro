@@ -1,0 +1,12 @@
+<div class="glass-card ion-display-flex ion-flex-column ion-align-items-center ion-padding" style="row-gap: 20px;">
+  <ion-img src="assets/icon/box-question-mark.svg" class="ion-align-self-center"></ion-img>
+  <h1 class="title-no-data ion-text-center">{{'DETAIL_ASSET.NO_DATA.TITLE' | translate}}</h1>
+  <div class="description ion-text-center">{{'DETAIL_ASSET.NO_DATA'+(source==='qr'?'_QR':'')+'.DESCRIPTION' | translate}}</div>
+  @if (id) {
+      <div class="show-id ion-text-center">{{'DETAIL_ASSET.NO_DATA'+(source==='qr'?'_QR':'')+'.SHOW_ID' | translate:{ id } }}</div>
+  }
+  <app-button [label]="'DETAIL_ASSET.NO_DATA.BUTTON_BACK' | translate"
+              [customClass]="'button-glass'"
+              (onPress)="eventBack()">
+  </app-button>
+</div>

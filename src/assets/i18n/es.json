@@ -125,9 +125,13 @@
         },
         "NO_DATA": {
             "TITLE": "No se encontró lo que buscabas.",
-            "DESCRIPTION": "El ID del activo proporcionado no existe o fue eliminado. Por favor verifica el ID e inténtalo de nuevo.",
+            "DESCRIPTION": "El ID del activo proporcionado no existe, está inactivo o fue eliminado. Por favor verifica el ID e inténtalo de nuevo.",
             "SHOW_ID": "ID buscado: {{id}}",
             "BUTTON_BACK": "Regresar al listado"
+        },
+        "NO_DATA_QR": {
+            "DESCRIPTION": "El activo asociado al código QR no existe, está inactivo o fue eliminado. Por favor revisa la etiqueta o inténtalo de nuevo.",
+            "SHOW_ID": "ID escaneado: {{id}}"
         },
         "MESSAGES": {
             "CONFIRM_ARCHIVE": {
