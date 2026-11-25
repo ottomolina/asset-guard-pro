@@ -4,8 +4,8 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
 
-  <app-container>
-    @if(listAssets$ | async; as assets) {
+  @if(listAssets$ | async; as assets) {
+    <app-container>
       <div class="ion-display-flex ion-flex-column" style="row-gap: 8px;">
         @for (asset of assets; track $index) {
         <card-no-flash>
@@ -26,8 +26,12 @@
           </app-no-data>
         }
       </div>
-    } @else {
+    </app-container>
+    <app-button-qr (onScanQR)="qrScanned($event)">
+    </app-button-qr>
+  } @else {
+    <app-container>
       <skeleton-list></skeleton-list>
-    }
-  </app-container>
+    </app-container>
+  }
 </ion-content>

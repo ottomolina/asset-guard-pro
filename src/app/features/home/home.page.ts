@@ -8,7 +8,7 @@ import { addIcons } from 'ionicons';
 import { folderOpenOutline } from 'ionicons/icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HeaderComponent, CardNoFlashComponent, ContainerComponent, ButtonComponent } from "src/app/shared/components/";
-import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent } from "../components";
+import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent, ButtonQrComponent } from "../components";
 import { AssetDetail } from 'src/app/core/models';
 import { AssetsService } from 'src/app/core/services';
 import { NavigationService } from 'src/app/shared/modules';
@@ -19,7 +19,7 @@ import { NavigationService } from 'src/app/shared/modules';
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, CardNoFlashComponent, AssetItemContentComponent,
-    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe]
+    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe, ButtonQrComponent]
 })
 export class HomePage implements OnInit {
   private assetService = inject(AssetsService);
@@ -46,7 +46,11 @@ export class HomePage implements OnInit {
   }
 
   public editAsset(item: AssetDetail) {
-    this.nav.navigateForward(`detail-asset/${item.id}`);
+    this.nav.navigateForward(`detail-asset/${item.id}`, { source: 'search' });
+  }
+
+  public qrScanned(assetid: string) {
+    this.nav.navigateForward(`detail-asset/${assetid}`, { source: 'qr' });
   }
 
 }

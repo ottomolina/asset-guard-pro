@@ -9,10 +9,11 @@
         @if(data$ | async; as data) {
             @if (data.loading) {
                 <skeleton-detail></skeleton-detail>
-            }@else if (data.data; as item) {
+            }@else if (data.data && data.data.state === true) {
+                @let item = data.data;
                 <div class="ion-display-flex ion-flex-row ion-justify-content-between ion-align-items-center">
                     <h2 class="title-page">{{'DETAIL_ASSET.TITLE' | translate}}</h2>
-                    <app-button-icon [icon]="'qr-code-scan'"
+                    <app-button-icon [icon]="'qr-code-outline'"
                                      (onPress)="generateQr()">
                     </app-button-icon>
                 </div>
@@ -42,29 +43,22 @@
                     <section class="ion-display-flex ion-flex-row ion-justify-content-center ion-padding-top">
                         <app-button [label]="'DETAIL_ASSET.BUTTONS.UPDATE' | translate"
                                     [customClass]="'button-glass'"
+                                    class="btn-action"
                                     (onPress)="goToFormAsset()">
                         </app-button>
                         
                         <app-button [label]="'DETAIL_ASSET.BUTTONS.ARCHIVE' | translate"
                                     [customClass]="'button-glass'"
+                                    class="btn-action"
                                     (onPress)="eventArchive()">
                         </app-button>
                     </section>
                 </div>
             }
             @else {
-                <div class="glass-card ion-display-flex ion-flex-column ion-align-items-center ion-padding" style="row-gap: 20px;">
-                    <ion-img src="assets/icon/box-question-mark.svg" class="ion-align-self-center"></ion-img>
-                    <h1 class="title-no-data ion-text-center">{{'DETAIL_ASSET.NO_DATA.TITLE' | translate}}</h1>
-                    <div class="description ion-text-center">{{'DETAIL_ASSET.NO_DATA.DESCRIPTION' | translate}}</div>
-                    @if (id) {
-                        <div class="show-id ion-text-center">{{'DETAIL_ASSET.NO_DATA.SHOW_ID' | translate:{ id } }}</div>
-                    }
-                    <app-button [label]="'DETAIL_ASSET.NO_DATA.BUTTON_BACK' | translate"
-                                [customClass]="'button-glass'"
-                                (onPress)="eventBack()">
-                    </app-button>
-                </div>
+                <app-asset-not-found [id]="id"
+                                     [source]="source">
+                </app-asset-not-found>
             }
         }
     </app-container>
