@@ -112,6 +112,10 @@
             "TITLE": "¡No records found!",
             "MESSAGE": "No records have been added yet."
         },
+        "NO_RESULTS_FOUND": {
+            "TITLE": "¡No matches found!",
+            "MESSAGE": "Try another name or clear the search filter."
+        },
         "BUTTON_CREATE_ASSET": "Create asset"
     },
     "DETAIL_ASSET": {

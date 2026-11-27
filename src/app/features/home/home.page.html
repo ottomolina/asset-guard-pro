@@ -4,34 +4,46 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
 
-  @if(listAssets$ | async; as assets) {
-    <app-container>
+  @let data = listAssets$ | async;
+
+  @if(data && !loading() && data.data.length > 0) {
+    <app-button-qr (onScanQR)="qrScanned($event)">
+    </app-button-qr>
+  }
+
+  <app-container>
+    <app-searchbar [placeholder]="'Buscar assets'"
+                    (keyEvent)="searchAsset($event)">
+    </app-searchbar>
+
+    @if(data && loading()) {
+      <skeleton-list></skeleton-list>
+    }
+
+    @if(data && !loading() && data.data.length === 0) {
+      <app-no-data [icon]="'folder-open-outline'"
+                    [iconSize]="'large'"
+                    [title]="'LIST_ASSETS.NO_'+(isSearching ? 'RESULTS_FOUND':'DATA')+'.TITLE' | translate"
+                    [message]="'LIST_ASSETS.NO_'+(isSearching ? 'RESULTS_FOUND':'DATA')+'.MESSAGE' | translate">
+        @if(!isSearching) {
+          <app-button [label]="'LIST_ASSETS.BUTTON_CREATE_ASSET' | translate"
+                      [customClass]="'btn-create-asset'"
+                      (onPress)="goToFormAsset()">
+          </app-button>
+        }
+      </app-no-data>
+    }
+    @if(data && !loading() && data.data.length > 0) {
       <div class="ion-display-flex ion-flex-column" style="row-gap: 8px;">
-        @for (asset of assets; track $index) {
+        @for (asset of data.data; track $index) {
         <card-no-flash>
           <app-asset-item-content [item]="asset"
                                   (onPress)="editAsset($event)">
           </app-asset-item-content>
         </card-no-flash>  
         }
-        @if (assets.length === 0) {
-          <app-no-data [icon]="'folder-open-outline'"
-                       [iconSize]="'large'"
-                       [title]="'LIST_ASSETS.NO_DATA.TITLE' | translate"
-                       [message]="'LIST_ASSETS.NO_DATA.MESSAGE' | translate">
-            <app-button [label]="'LIST_ASSETS.BUTTON_CREATE_ASSET' | translate"
-                        [customClass]="'btn-create-asset'"
-                        (onPress)="goToFormAsset()">
-            </app-button>
-          </app-no-data>
-        }
       </div>
-    </app-container>
-    <app-button-qr (onScanQR)="qrScanned($event)">
-    </app-button-qr>
-  } @else {
-    <app-container>
-      <skeleton-list></skeleton-list>
-    </app-container>
-  }
+    }
+  </app-container>
+
 </ion-content>
