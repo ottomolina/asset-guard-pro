@@ -49,6 +49,9 @@
         },
         "SETTINGS": {
             "ERROR_OPEN": "No se pudieron abrir los ajustes. Revísalos manualmente en el dispositivo."
+        },
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Buscar"
         }
     },
     "LOGIN": {

@@ -49,6 +49,9 @@
         },
         "SETTINGS": {
             "ERROR_OPEN": "Could not open settings. Check your device settings manually."
+        },
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Search"
         }
     },
     "LOGIN": {

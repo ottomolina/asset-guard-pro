@@ -1,0 +1,12 @@
+
+<ion-searchbar inputmode="text"
+               mode="ios"
+               type="text"
+               (ngModelChange)="onChange($event)"
+               (ionFocus)="onFocus()"
+               (blur)="onTouch()"
+               [disabled]="disabled"
+               [placeholder]="placeholder ? placeholder : ('APP.SEARCHBAR.PLACEHOLDER' | translate)"
+               [(ngModel)]="value"
+               (ionInput)="onInput($event)">
+</ion-searchbar>
