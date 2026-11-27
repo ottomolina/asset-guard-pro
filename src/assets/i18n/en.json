@@ -124,6 +124,8 @@
         "STATUS": "Status",
         "LOCATION": "Location",
         "DEPARTMENT": "Department",
+        "CREATED_AT": "Created",
+        "UPDATED_AT": "Last update",
         "BUTTONS": {
             "UPDATE": "Edit",
             "ARCHIVE": "Archive"

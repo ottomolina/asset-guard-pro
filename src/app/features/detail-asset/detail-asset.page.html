@@ -40,6 +40,14 @@
                         <ion-label>{{'DETAIL_ASSET.DEPARTMENT' | translate}}</ion-label>
                         <ion-label>{{item.department}}</ion-label>
                     </div>
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.CREATED_AT' | translate}}</ion-label>
+                        <ion-label class="label-date">{{item.createdAt | firestoreDate}}</ion-label>
+                    </div>
+                    <div class="ion-display-flex ion-flex-row ion-justify-content-between item">
+                        <ion-label>{{'DETAIL_ASSET.UPDATED_AT' | translate}}</ion-label>
+                        <ion-label class="label-date">{{item.updatedAt | firestoreDate}}</ion-label>
+                    </div>
                     <section class="ion-display-flex ion-flex-row ion-justify-content-center ion-padding-top">
                         <app-button [label]="'DETAIL_ASSET.BUTTONS.UPDATE' | translate"
                                     [customClass]="'button-glass'"
