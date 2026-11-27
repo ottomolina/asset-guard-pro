@@ -8,7 +8,7 @@ import { map, startWith, catchError, of, filter } from 'rxjs';
 import { HeaderComponent, ContainerComponent, ButtonComponent, ButtonIconComponent } from 'src/app/shared/components';
 import { AlertService, LanguageService, LoadingService, NavigationService } from 'src/app/shared/modules';
 import { AssetDetail } from 'src/app/core/models';
-import { AssetStatusLabelPipe } from 'src/app/shared/pipes';
+import { AssetStatusLabelPipe, FirestoreDatePipe } from 'src/app/shared/pipes';
 import { AssetsService } from 'src/app/core/services';
 import { firstValueFrom, Observable } from 'rxjs';
 import { AssetNotFoundComponent, QrModalComponent, SkeletonDetailComponent } from '../components';
@@ -27,7 +27,7 @@ interface DataObservable {
   styleUrls: ['./detail-asset.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, TranslatePipe, ContainerComponent, IonImg, IonLabel,
-    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent, ButtonIconComponent, AssetNotFoundComponent]
+    AssetStatusLabelPipe, ButtonComponent, SkeletonDetailComponent, ButtonIconComponent, AssetNotFoundComponent, FirestoreDatePipe]
 })
 export class DetailAssetPage implements OnInit {
   private nav = inject(NavigationService);

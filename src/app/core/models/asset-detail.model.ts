@@ -10,6 +10,6 @@ export class AssetDetail {
     public department: string;
     public state: boolean;
     public loadStatus?: 'pending' | 'failure' | 'completed';
-    public createdAt?: Timestamp | FieldValue | Date;
-    public updatedAt?: Timestamp | FieldValue | Date;
+    public createdAt?: Timestamp;
+    public updatedAt?: Timestamp;
 }
