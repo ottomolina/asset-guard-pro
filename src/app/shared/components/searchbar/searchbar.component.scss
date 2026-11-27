@@ -1,0 +1,15 @@
+
+ion-searchbar {
+    --background: rgba(255, 255, 255, 0.1);
+    --placeholder-color: rgba(255, 255, 255, 0.6);
+    --color: #FFFFFF;
+    --icon-color: rgba(255, 255, 255, 0.7);
+    --cancel-button-color: #ffffff;
+    padding: 10px 0px;
+}
+
+::ng-deep ion-searchbar {
+    input {
+        height: 40px !important;
+    }
+}

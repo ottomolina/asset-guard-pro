@@ -6,3 +6,4 @@ export * from './button/button.component';
 export * from './button-upload/button-upload.component';
 export * from './select/select.component';
 export * from './button-icon/button-icon.component';
+export * from './searchbar/searchbar.component';
