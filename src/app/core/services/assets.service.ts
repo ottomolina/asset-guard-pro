@@ -9,6 +9,13 @@ export enum ASSETS {
   ID = 'id',
   STATUS = 'status',
   STATE = 'state',
+  NAME = 'name',
+}
+
+export interface AssetSearch {
+  state: boolean;
+  status?: STATUS_ASSET;
+  id?: string
 }
 
 @Injectable({
@@ -17,7 +24,8 @@ export enum ASSETS {
 export class AssetsService {
   private firebase = inject(FirebaseDbService);
   
-  public getAssets(state: boolean, status?: STATUS_ASSET, id?: string): Observable<Array<AssetDetail>> {
+  public getAssets(params: AssetSearch): Observable<Array<AssetDetail>> {
+    const  { state, status, id } = params;
     let queryConstraint = [this.firebase.buildWhere(ASSETS.STATE, '==', state)];
 
     if(id !== undefined) {

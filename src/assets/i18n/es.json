@@ -112,6 +112,10 @@
             "TITLE": "¡No hay registros!",
             "MESSAGE": "Aún no se ha agregado ningún registro."
         },
+        "NO_RESULTS_FOUND": {
+            "TITLE": "¡No hay coincidencias!",
+            "MESSAGE": "Intenta con otro nombre o limpia el filtro de búsqueda."
+        },
         "BUTTON_CREATE_ASSET": "Crear activo"
     },
     "DETAIL_ASSET": {

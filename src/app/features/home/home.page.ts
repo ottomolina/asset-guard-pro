@@ -1,17 +1,22 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { AsyncPipe, CommonModule } from '@angular/common';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of, startWith } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { IonContent } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
 import { folderOpenOutline } from 'ionicons/icons';
 import { TranslatePipe } from '@ngx-translate/core';
-import { HeaderComponent, CardNoFlashComponent, ContainerComponent, ButtonComponent } from "src/app/shared/components/";
+import { HeaderComponent, CardNoFlashComponent, ContainerComponent, ButtonComponent, SearchbarComponent } from "src/app/shared/components/";
 import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent, ButtonQrComponent } from "../components";
 import { AssetDetail } from 'src/app/core/models';
 import { AssetsService } from 'src/app/core/services';
 import { NavigationService } from 'src/app/shared/modules';
+
+export interface AssetsData {
+  data: AssetDetail[];
+  error: boolean;
+}
 
 @Component({
   selector: 'app-home',
@@ -19,13 +24,15 @@ import { NavigationService } from 'src/app/shared/modules';
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, CardNoFlashComponent, AssetItemContentComponent,
-    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe, ButtonQrComponent]
+    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe, ButtonQrComponent, SearchbarComponent]
 })
 export class HomePage implements OnInit {
   private assetService = inject(AssetsService);
   private nav = inject(NavigationService);
 
-  public listAssets$: Observable<Array<AssetDetail>>;
+  public listAssets$: Observable<AssetsData>;
+  public loading = signal(false);
+  public isSearching: boolean;
 
   constructor() {
     addIcons({ folderOpenOutline });
@@ -35,10 +42,39 @@ export class HomePage implements OnInit {
     this.loadAssets();
   }
 
-  public loadAssets() {
+  public loadAssets(name?: string) {
+    this.loading.set(true);
     this.listAssets$ = this.assetService.getAssets(
-      true
-    );
+      { state: true }
+    ).pipe(
+      map((data) => {
+        if(name) {
+          data = data.filter(
+            asset =>
+              asset.name.toLowerCase().includes(name.toLowerCase()) ||
+              asset.department.toLowerCase().includes(name.toLowerCase())
+          );
+        }
+        this.loading.set(false);
+        return { data, error: false }
+      }),
+      startWith({ data: [], error: false }),
+      catchError((err) => {
+        this.loading.set(false)
+        console.error('Error loading assets:', err);
+        return of({ data: [], error: true });
+      })
+    );;
+  }
+
+  private timeout: any;
+  public searchAsset(word: string) {
+    this.isSearching = !!word;
+    this.loading.set(true);
+    clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      this.loadAssets(word);
+    }, this.isSearching ? 750 : 100);
   }
 
   public goToFormAsset() {
