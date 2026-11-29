@@ -47,7 +47,6 @@ export class LanguageService {
      * Cambia el idioma activo en toda la app y lo persiste.
      */
     setLanguage(lang: SupportedLanguage): void {
-        console.log('usando lenguaje', lang);
         this.translate.use(lang);
         this.currentLanguage.set(lang);
         localStorage.setItem(this.STORAGE_KEY, lang);
