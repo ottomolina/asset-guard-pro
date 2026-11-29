@@ -7,12 +7,17 @@
           <ion-icon slot="icon-only" [icon]="backIcon"></ion-icon>
         </ion-button>
       }
-    </ion-buttons>
-    
-    <ion-buttons slot="end">
       @if (add) {
         <ion-button color="light" (click)="eventAdd()">
           <ion-icon slot="icon-only" icon="add"></ion-icon>
+        </ion-button>
+      }
+    </ion-buttons>
+    
+    <ion-buttons slot="end">
+      @if (logout) {
+        <ion-button color="light" (click)="eventLogout()">
+          <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
         </ion-button>
       }
       @if (close) {
@@ -22,9 +27,7 @@
       }
     </ion-buttons>
 
-    @if (showTitle) {
-      <ion-title class="ion-text-center">{{title | translate}}</ion-title>
-    }
+    <ion-title class="ion-text-center">{{title | translate}}</ion-title>
     
   </ion-toolbar>
 </ion-header>
