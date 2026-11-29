@@ -52,6 +52,10 @@
         },
         "SEARCHBAR": {
             "PLACEHOLDER": "Search"
+        },
+        "LOGOUT": {
+            "MESSAGE": "Closing current session...",
+            "ERROR": "An error occurred while logging out, please try again in a moment."
         }
     },
     "LOGIN": {

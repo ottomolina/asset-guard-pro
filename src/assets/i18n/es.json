@@ -52,6 +52,10 @@
         },
         "SEARCHBAR": {
             "PLACEHOLDER": "Buscar"
+        },
+        "LOGOUT": {
+            "MESSAGE": "Cerrando la sesión actual...",
+            "ERROR": "Ocurrió un error al cerrar sesión, reintenta en un momento."
         }
     },
     "LOGIN": {

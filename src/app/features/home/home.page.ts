@@ -10,8 +10,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { HeaderComponent, CardNoFlashComponent, ContainerComponent, ButtonComponent, SearchbarComponent } from "src/app/shared/components/";
 import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent } from "../components";
 import { AssetDetail } from 'src/app/core/models';
-import { AssetsService, BarcodeScannerService } from 'src/app/core/services';
-import { AlertService, LanguageService, NavigationService } from 'src/app/shared/modules';
+import { AssetsService, AuthApiService, BarcodeScannerService } from 'src/app/core/services';
+import { AlertService, LanguageService, LoadingService, NavigationService } from 'src/app/shared/modules';
 
 export interface AssetsData {
   data: AssetDetail[];
@@ -29,6 +29,8 @@ export interface AssetsData {
 })
 export class HomePage implements OnInit {
   private barcodeScannerService = inject(BarcodeScannerService);
+  private authService = inject(AuthApiService);
+  private loadingService = inject(LoadingService);
   private assetService = inject(AssetsService);
   private translate = inject(LanguageService);
   private alert = inject(AlertService);
@@ -103,6 +105,23 @@ export class HomePage implements OnInit {
   }
   public qrScanned(assetid: string) {
     this.nav.navigateForward(`detail-asset/${assetid}`, { source: 'qr' });
+  }
+
+  public async logout() {
+    try {
+      await this.loadingService.show(this.translate.instant('APP.LOGOUT.MESSAGE'));
+      await this.authService.logout();
+      await this.loadingService.dismiss();
+
+      setTimeout(() => {
+        this.nav.navigateRoot('/auth');
+      }, 500);
+        
+    } catch (error: any) {
+      await this.loadingService.dismiss();
+      const message = this.translate.instant('APP.LOGOUT.ERROR');
+      this.alert.toast({ message, color: 'danger' });
+    }
   }
 
 }

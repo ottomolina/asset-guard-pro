@@ -1,5 +1,7 @@
 <app-header [add]="true"
-            (onAdd)="goToFormAsset()">
+            [logout]="true"
+            (onAdd)="goToFormAsset()"
+            (onLogout)="logout()">
 </app-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
