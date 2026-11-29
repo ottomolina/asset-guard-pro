@@ -2,16 +2,16 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { catchError, map, Observable, of, startWith } from 'rxjs';
 import { FormsModule } from '@angular/forms';
-import { IonContent } from '@ionic/angular/standalone';
+import { IonContent, IonFabButton, IonFab, IonIcon } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
-import { folderOpenOutline } from 'ionicons/icons';
+import { folderOpenOutline, scanOutline } from 'ionicons/icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HeaderComponent, CardNoFlashComponent, ContainerComponent, ButtonComponent, SearchbarComponent } from "src/app/shared/components/";
-import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent, ButtonQrComponent } from "../components";
+import { AssetItemContentComponent, SkeletonListComponent, NoDataComponent } from "../components";
 import { AssetDetail } from 'src/app/core/models';
-import { AssetsService } from 'src/app/core/services';
-import { NavigationService } from 'src/app/shared/modules';
+import { AssetsService, BarcodeScannerService } from 'src/app/core/services';
+import { AlertService, LanguageService, NavigationService } from 'src/app/shared/modules';
 
 export interface AssetsData {
   data: AssetDetail[];
@@ -24,10 +24,14 @@ export interface AssetsData {
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [IonContent, CommonModule, FormsModule, HeaderComponent, CardNoFlashComponent, AssetItemContentComponent,
-    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe, ButtonQrComponent, SearchbarComponent]
+    AsyncPipe, ContainerComponent, SkeletonListComponent, NoDataComponent, ButtonComponent, TranslatePipe, SearchbarComponent,
+    IonFabButton, IonFab, IonIcon ]
 })
 export class HomePage implements OnInit {
+  private barcodeScannerService = inject(BarcodeScannerService);
   private assetService = inject(AssetsService);
+  private translate = inject(LanguageService);
+  private alert = inject(AlertService);
   private nav = inject(NavigationService);
 
   public listAssets$: Observable<AssetsData>;
@@ -35,7 +39,7 @@ export class HomePage implements OnInit {
   public isSearching: boolean;
 
   constructor() {
-    addIcons({ folderOpenOutline });
+    addIcons({ folderOpenOutline, scanOutline });
   }
 
   ngOnInit() {
@@ -85,6 +89,18 @@ export class HomePage implements OnInit {
     this.nav.navigateForward(`detail-asset/${item.id}`, { source: 'search' });
   }
 
+  public async scanQr() {
+    (document.activeElement as HTMLElement)?.blur();
+    try {
+      const qr = await this.barcodeScannerService.scan();
+      if(qr) {
+        this.qrScanned(qr.trim());
+      }
+    } catch(error) {
+      console.error('error', error);
+      this.alert.error(this.translate.instant('QR_BUTTON.MESSAGES.ERROR_SCANNING'));
+    }
+  }
   public qrScanned(assetid: string) {
     this.nav.navigateForward(`detail-asset/${assetid}`, { source: 'qr' });
   }
