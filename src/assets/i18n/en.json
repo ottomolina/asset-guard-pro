@@ -74,7 +74,10 @@
         }
     },
     "HOME": {
-        "TITLE": "Dashboard"
+        "TITLE": "Dashboard",
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Search assets"
+        }
     },
     "FORM_ASSET": {
         "TITLE": {

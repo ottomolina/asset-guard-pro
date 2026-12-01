@@ -74,7 +74,10 @@
         }
     },
     "HOME": {
-        "TITLE": "Inicio"
+        "TITLE": "Inicio",
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Buscar activos"
+        }
     },
     "FORM_ASSET": {
         "TITLE": {
