@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796964324273,
+  "timestamp": 1796964916712,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -367,7 +367,7 @@
     "/chunk-YESKRQ4V.js": "33f130da62d605d8f0d2adf513a34c8faa1dacdc",
     "/chunk-ZBPTVK3E.js": "84496750cddde6c33e9f79516430d271c505d4d3",
     "/chunk-ZXCEHTHE.js": "37ad47101bc8a5f6edc5fc40aa381273446931aa",
-    "/index.html": "92c46d5da7340ac34e652f605ed0388edde8efc1",
+    "/index.html": "15ab71466b40a9cf331e141405efe48a13c0b7c0",
     "/main-AKKA3TON.js": "d5fa49cd22ffc723e9aa9309f3384be6c4c79635",
     "/manifest.webmanifest": "68871dcbe6c3fa4eacc14cae65a8bdcffbe6a691",
     "/media/alert-icon-ROUOORGE.svg": "9c305652d25235c62c594b7c4b8a425dd37f7e7b",
