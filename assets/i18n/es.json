@@ -1,0 +1,187 @@
+{
+    "APP": {
+        "NAME": "AssetGuard Pro",
+        "MSG_LOADING": "Por favor, espera...",
+        "BUTTONS": {
+            "OK": "Aceptar",
+            "CANCEL": "Cancelar",
+            "YES": "Si",
+            "NO": "No",
+            "UNDO": "Deshacer",
+            "SHARE": "Compartir",
+            "SAVE": "Guardar"
+        },
+        "ERRORS-FORM": {
+            "REQUIRED": "Este campo es obligatorio.",
+            "MINLENGTH": "Debe tener al menos {{requiredLength}} caracteres.",
+            "MAXLENGTH": "No debe tener más de {{requiredLength}} caracteres.",
+            "MIN": "El valor mínimo es {{min}}.",
+            "MAX": "El valor máximo es {{max}}.",
+            "PATTERN": "El valor ingresado no cumple con el formato requerido."
+        },
+        "BUTTON_UPLOAD": {
+            "LABEL": "Subir imagen",
+            "TOGGLE": {
+                "LABEL": "Remover fondo",
+                "DESCRIPTION": "Utiliza @imgly/background-removal"
+            },
+            "OPTS": {
+                "CAMERA": "Cámara",
+                "GALLERY": "Galería"
+            },
+            "PREVIEW": {
+                "TITLE": "Vista previa de la imagen",
+                "TEXT_WARNING": "Se utilizará la imagen sin fondo."
+            },
+            "OPTS_SEGMENT": {
+                "ORIGINAL": "Original",
+                "TRANSPARENT": "Transparente"
+            },
+            "LOADING_ERASE_BACKGROUND": "Borrando fondo...<br><small>Generando vista previa (sin fondo)</small>"
+        },
+        "MESSAGES": {
+            "UNEXPECTED_ERROR": "Ocurrió un error inesperado y no se ha podido procesar la acción."
+        },
+        "SERVICES": {
+            "SHARE": {
+                "TITLE_DIALOG_IMAGE": "Compartir mediante"
+            }
+        },
+        "SETTINGS": {
+            "ERROR_OPEN": "No se pudieron abrir los ajustes. Revísalos manualmente en el dispositivo."
+        },
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Buscar"
+        },
+        "LOGOUT": {
+            "MESSAGE": "Cerrando la sesión actual...",
+            "ERROR": "Ocurrió un error al cerrar sesión, reintenta en un momento."
+        }
+    },
+    "LOGIN": {
+        "INPUT_EMAIL": "Correo electrónico",
+        "INPUT_PASSWORD": "Contraseña",
+        "LINK_FORGOT_PASS": "Olvidaste tu contraseña?",
+        "BTN_SIGNIN": "INICIAR SESIÓN",
+        "LINK_LOGIN_AS_GUEST": "Entrar como invitado",
+        "MESSAGES": {
+            "NO_CREDENTIALS": "Por favor, ingresa correo y contraseña.",
+            "LOADING": "Iniciando sesión...",
+            "LOADING_GUEST": "Entrando como invitado...",
+            "ERROR": "Ocurrió un error al iniciar sesión.",
+            "INVALID_CREDENTIAL": "Correo o contraseña incorrectos.",
+            "TOO_MANY_REQUESTS": "Demasiados intentos fallidos. Intenta más tarde."
+        }
+    },
+    "HOME": {
+        "TITLE": "Inicio",
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Buscar activos"
+        }
+    },
+    "FORM_ASSET": {
+        "TITLE": {
+            "NEW": "Crear activo",
+            "EDIT": "Modificar activo"
+        },
+        "NAME": {
+            "LABEL": "Nombre del activo",
+            "PLACEHOLDER": "Ingresa el nombre del activo"
+        },
+        "SERIAL": {
+            "LABEL": "Número de serie",
+            "PLACEHOLDER": "Ingresa el número de serie del activo"
+        },
+        "LOCATION": {
+            "LABEL": "Ubicación",
+            "PLACEHOLDER": "Ingresa la ubicación del activo"
+        },
+        "DEPARTMENT": {
+            "LABEL": "Departamento",
+            "PLACEHOLDER": "Ingresa el departamento"
+        },
+        "STATUS": {
+            "LABEL": "Estado",
+            "PLACEHOLDER": "Selecciona un estado"
+        },
+        "MESSAGES": {
+            "IMAGE_REQUIRED": "Es obligatorio cargar una imagen.",
+            "UPLOAD_IMAGE": "Subiendo imagen...",
+            "FINISH": "Finalizando...",
+            "SUCCESS": "Activo guardado exitosamente!",
+            "ERROR": "Ha ocurrido un error mientras el registro se guardaba, reintenta más tarde."
+        },
+        "BUTTON_SAVE": "Guardar activo",
+        "NO_CHANGES": "Aún no has realizado ningún cambio."
+    },
+    "LIST_ASSETS": {
+        "NO_DATA": {
+            "TITLE": "¡No hay registros!",
+            "MESSAGE": "Aún no se ha agregado ningún registro."
+        },
+        "NO_RESULTS_FOUND": {
+            "TITLE": "¡No hay coincidencias!",
+            "MESSAGE": "Intenta con otro nombre o limpia el filtro de búsqueda."
+        },
+        "BUTTON_CREATE_ASSET": "Crear activo"
+    },
+    "DETAIL_ASSET": {
+        "TITLE": "Detalle del activo",
+        "ID": "ID",
+        "STATUS": "Estado",
+        "LOCATION": "Ubicación",
+        "DEPARTMENT": "Departamento",
+        "CREATED_AT": "Creado",
+        "UPDATED_AT": "Última edición",
+        "BUTTONS": {
+            "UPDATE": "Editar",
+            "ARCHIVE": "Archivar"
+        },
+        "STATUS_TEXT": {
+            "ACTIVE": "Operacional",
+            "REPAIR": "En reparación",
+            "UNFUNCTIONAL": "No funcional"
+        },
+        "NO_DATA": {
+            "TITLE": "No se encontró lo que buscabas.",
+            "DESCRIPTION": "El ID del activo proporcionado no existe, está inactivo o fue eliminado. Por favor verifica el ID e inténtalo de nuevo.",
+            "SHOW_ID": "ID buscado: {{id}}",
+            "BUTTON_BACK": "Regresar al listado"
+        },
+        "NO_DATA_QR": {
+            "DESCRIPTION": "El activo asociado al código QR no existe, está inactivo o fue eliminado. Por favor revisa la etiqueta o inténtalo de nuevo.",
+            "SHOW_ID": "ID escaneado: {{id}}"
+        },
+        "MESSAGES": {
+            "CONFIRM_ARCHIVE": {
+                "TITLE": "¿Archivar activo?",
+                "DESCRIPTION": "Este registro dejará de mostrarse en la lista principal, pero su historial se mantendrá en el sistema. ¿Deseas continuar?"
+            },
+            "SUCCESS_ARCHIVE": "Activo archivado correctamente!",
+            "ERROR_UNDO_ARCHIVE": "Ocurrió un error al deshacer la acción."
+        }
+    },
+    "QR_MODAL": {
+        "TITLE": "Código QR del activo",
+        "ID": "ID",
+        "NAME": "Nombre",
+        "TEXT_SHARE": "Te comparto el siguiente QR.",
+        "MESSAGES": {
+            "ERROR_GENERATE": "Ocurrió un error al generar el QR del activo, intenta más tarde.",
+            "ERROR_SHARING": "Ocurrió un error al intentar compartir el QR, intenta más tarde.",
+            "ERROR_SAVING": "Ocurrió un error al intentar guardar la imagen, intenta más tarde.",
+            "SUCCESS_SAVING": "Imagen guardada con éxito!"
+        }
+    },
+    "PERMISSIONS": {
+        "CAMERA_DENIED": {
+            "TITLE": "Permiso de cámara requerido",
+            "MESSAGE": "AssetGuard Pro necesita acceso a la cámara para utilizar esta opción. Puedes habilitarlo desde los ajustes para intentarlo de nuevo."
+        }
+    },
+    "QR_BUTTON": {
+        "MESSAGES": {
+            "ERROR_SCANNING": "Ocurrió un error al realizar el escaneo, intenta más tarde."
+        }
+    }
+}

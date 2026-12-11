@@ -1,0 +1,187 @@
+{
+    "APP": {
+        "NAME": "AssetGuard Pro",
+        "MSG_LOADING": "Please, wait...",
+        "BUTTONS": {
+            "OK": "Ok",
+            "CANCEL": "Cancel",
+            "YES": "Yes",
+            "NO": "No",
+            "UNDO": "Undo",
+            "SHARE": "Share",
+            "SAVE": "Save"
+        },
+        "ERRORS-FORM": {
+            "REQUIRED": "This field is required.",
+            "MINLENGTH": "It must be at least {{requiredLength}} characters long.",
+            "MAXLENGTH": "It must not have more than {{requiredLength}} characters long.",
+            "MIN": "The minimun value is {{min}}.",
+            "MAX": "The maximun value is {{max}}.",
+            "PATTERN": "The entered value does not meet the required format."
+        },
+        "BUTTON_UPLOAD": {
+            "LABEL": "Upload image",
+            "TOGGLE": {
+                "LABEL": "Remove background",
+                "DESCRIPTION": "Uses @imgly/background-removal"
+            },
+            "OPTS": {
+                "CAMERA": "Camera",
+                "GALLERY": "Gallery"
+            },
+            "PREVIEW": {
+                "TITLE": "Image preview",
+                "TEXT_WARNING": "The background-remove image will be used."
+            },
+            "OPTS_SEGMENT": {
+                "ORIGINAL": "Original",
+                "TRANSPARENT": "Transparent"
+            },
+            "LOADING_ERASE_BACKGROUND": "Removing background...<br><small>Generating preview (no background)</small>"
+        },
+        "MESSAGES": {
+            "UNEXPECTED_ERROR": "An unexpected error occurred and the action could not be processed."
+        },
+        "SERVICES": {
+            "SHARE": {
+                "TITLE_DIALOG_IMAGE": "Share via"
+            }
+        },
+        "SETTINGS": {
+            "ERROR_OPEN": "Could not open settings. Check your device settings manually."
+        },
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Search"
+        },
+        "LOGOUT": {
+            "MESSAGE": "Closing current session...",
+            "ERROR": "An error occurred while logging out, please try again in a moment."
+        }
+    },
+    "LOGIN": {
+        "INPUT_EMAIL": "Email",
+        "INPUT_PASSWORD": "Password",
+        "LINK_FORGOT_PASS": "Forgot your password?",
+        "BTN_SIGNIN": "LOG IN",
+        "LINK_LOGIN_AS_GUEST": "Enter as a  guest",
+        "MESSAGES": {
+            "NO_CREDENTIALS": "Please, enter email and password.",
+            "LOADING": "Accessing...",
+            "LOADING_GUEST": "Accessing as a guest...",
+            "ERROR": "An error occurred while logging in.",
+            "INVALID_CREDENTIAL": "Incorrect email or password.",
+            "TOO_MANY_REQUESTS": "Too many failed attempts. Try again later."
+        }
+    },
+    "HOME": {
+        "TITLE": "Dashboard",
+        "SEARCHBAR": {
+            "PLACEHOLDER": "Search assets"
+        }
+    },
+    "FORM_ASSET": {
+        "TITLE": {
+            "NEW": "Create asset",
+            "EDIT": "Modify asset"
+        },
+        "NAME": {
+            "LABEL": "Asset name",
+            "PLACEHOLDER": "Enter the asset name"
+        },
+        "SERIAL": {
+            "LABEL": "Serial Number",
+            "PLACEHOLDER": "Enter the asset serial number"
+        },
+        "LOCATION": {
+            "LABEL": "Location",
+            "PLACEHOLDER": "Enter the asset location"
+        },
+        "DEPARTMENT": {
+            "LABEL": "Department",
+            "PLACEHOLDER": "Enter the department"
+        },
+        "STATUS": {
+            "LABEL": "Status",
+            "PLACEHOLDER": "Select a status"
+        },
+        "MESSAGES": {
+            "IMAGE_REQUIRED": "An image is required.",
+            "UPLOAD_IMAGE": "Uploading image...",
+            "FINISH": "Finishing...",
+            "SUCCESS": "Asset saved successfully!",
+            "ERROR": "An error occurred while saving the record. Please try again later."
+        },
+        "BUTTON_SAVE": "Save Asset",
+        "NO_CHANGES": "You have not made any changes yet."
+    },
+    "LIST_ASSETS": {
+        "NO_DATA": {
+            "TITLE": "¡No records found!",
+            "MESSAGE": "No records have been added yet."
+        },
+        "NO_RESULTS_FOUND": {
+            "TITLE": "¡No matches found!",
+            "MESSAGE": "Try another name or clear the search filter."
+        },
+        "BUTTON_CREATE_ASSET": "Create asset"
+    },
+    "DETAIL_ASSET": {
+        "TITLE": "Asset Detail",
+        "ID": "ID",
+        "STATUS": "Status",
+        "LOCATION": "Location",
+        "DEPARTMENT": "Department",
+        "CREATED_AT": "Created",
+        "UPDATED_AT": "Last update",
+        "BUTTONS": {
+            "UPDATE": "Edit",
+            "ARCHIVE": "Archive"
+        },
+        "STATUS_TEXT": {
+            "ACTIVE": "Operational",
+            "REPAIR": "Repair",
+            "UNFUNCTIONAL": "Non-functional"
+        },
+        "NO_DATA": {
+            "TITLE": "What you were looking for was not found.",
+            "DESCRIPTION": "The provided asset ID does not exist, is inactive or was deleted. Please check the ID and try again.",
+            "SHOW_ID": "Searched ID: {{id}}",
+            "BUTTON_BACK": "Back to list"
+        },
+        "NO_DATA_QR": {
+            "DESCRIPTION": "The asset associated with the QR code does not exist, is inactive, or has been deleted. Please check the label or try again.",
+            "SHOW_ID": "ID scanned: {{id}}"
+        },
+        "MESSAGES": {
+            "CONFIRM_ARCHIVE": {
+                "TITLE": "Archive asset?",
+                "DESCRIPTION": "This record will no longer be displayed in the main list, but its history will remain in the system. Do you want to continue?"
+            },
+            "SUCCESS_ARCHIVE": "Asset archived successfully!",
+            "ERROR_UNDO_ARCHIVE": "An error occurred while undoing the action."
+        }
+    },
+    "QR_MODAL": {
+        "TITLE": "Asset QR Code",
+        "ID": "ID",
+        "NAME": "Name",
+        "TEXT_SHARE": "I'm sharing the following QR code with you.",
+        "MESSAGES": {
+            "ERROR_GENERATE": "An error occurred while generating the asset's QR code; please try again later.",
+            "ERROR_SHARING": "An error occurred while trying to share the QR code, please try again later.",
+            "ERROR_SAVING": "An error occurred while trying to save the image, please try again later.",
+            "SUCCESS_SAVING": "Image saved successfully!"
+        }
+    },
+    "PERMISSIONS": {
+        "CAMERA_DENIED": {
+            "TITLE": "Camera permission required",
+            "MESSAGE": "AssetGuard Pro needs access to the camera to use this option. You can enable it in the settings and try again."
+        }
+    },
+    "QR_BUTTON": {
+        "MESSAGES": {
+            "ERROR_SCANNING": "An error occurred while performing the scan, please try again later."
+        }
+    }
+}
